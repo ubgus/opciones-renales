@@ -1,0 +1,8 @@
+[
+  ["wait", 1000],
+  ["shot", "shots/m-fig1.png", ".kt-fig1", 2],
+  ["scroll", ".kt-fig2"],
+  ["click", "[data-step-btn=\"ureter\"]"],
+  ["wait", 1200],
+  ["shot", "shots/m-fig2.png", ".kt-fig2", 2]
+]

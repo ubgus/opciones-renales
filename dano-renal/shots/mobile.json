@@ -1,0 +1,8 @@
+[
+  ["wait", 500],
+  ["click", "[data-mark=\"end\"]"],
+  ["wait", 300],
+  ["shot", "shots/m-fig1.png", ".kd-fig1", 2],
+  ["scroll", ".kd-fig2"],
+  ["shot", "shots/m-fig2.png", ".kd-fig2", 2]
+]

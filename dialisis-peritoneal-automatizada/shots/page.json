@@ -1,0 +1,14 @@
+[
+  ["wait", 800],
+  ["shot", "shots/pg-night.png", ".apd-plate", 1.5],
+  ["click", "[data-phase-btn=\"fill\"]"],
+  ["wait", 2500],
+  ["shot", "shots/pg-fill.png", ".apd-main", 1],
+  ["shot", "shots/pg-cycler.png", ".apd-main", 3, [560, 140, 280, 260]],
+  ["click", "[data-mode-btn=\"morning\"]"],
+  ["wait", 900],
+  ["shot", "shots/pg-morning.png", ".apd-main", 1],
+  ["scroll", ".apd-anatomy"],
+  ["wait", 400],
+  ["shot", "shots/pg-anatomy.png", ".apd-anatomy", 1]
+]

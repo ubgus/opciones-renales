@@ -1,0 +1,14 @@
+[
+  ["shot", "shots/pg-drain.png", ".pd-plate", 1.5],
+  ["wait", 3000],
+  ["shot", "shots/pg-drain-later.png", ".pd-main", 1],
+  ["click", "[data-stage-btn=\"fill\"]"],
+  ["wait", 2500],
+  ["shot", "shots/pg-fill.png", ".pd-main", 1],
+  ["click", "[data-stage-btn=\"dwell\"]"],
+  ["wait", 600],
+  ["shot", "shots/pg-dwell.png", ".pd-main", 1],
+  ["scroll", ".pd-anatomy"],
+  ["wait", 500],
+  ["shot", "shots/pg-anatomy.png", ".pd-anatomy", 1.5]
+]

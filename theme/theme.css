@@ -1,0 +1,165 @@
+/* Opciones renales: shared page theme.
+   Colours follow the Conselleria de Sanitat web theme (TEMA_CONSELLERIA) used by
+   arnau.san.gva.es. Colours only: no institutional logos or names.
+   Red is page chrome only; it never appears inside the illustrations, where red
+   means arteries and blood.
+   Every explainer inlines this file at build time (theme/inline.mjs), so each
+   index.html still works offline on its own. */
+
+@font-face {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 800;
+  src: url(fonts/open-sans-latin-wght-normal.woff2) format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* colour: contrast ratios are against --or-surface / --or-page */
+  --or-red: #c80f2e;        /* institutional band, primary buttons, links: 5.9 / 5.2 */
+  --or-red-deep: #a00c25;   /* hover and pressed */
+  --or-ink: #2e2b2b;        /* headings: 14.0 / 12.3 */
+  --or-text: #565353;       /* body text: 7.6 / 6.7 */
+  --or-muted: #6b6767;      /* captions, hints: 5.6 / 4.9 */
+  --or-page: #f0f0f0;
+  --or-surface: #ffffff;
+  --or-line: #dee2e6;
+  --or-teal: #0f766e;       /* teaching controls and selected states: 5.5 / 4.8 */
+  --or-teal-deep: #0b5e58;  /* focus ring: 7.6 / 6.7 */
+  --or-teal-soft: #e3f1ef;
+
+  /* type: one family, modular scale 1.25 on a 17px base */
+  --or-font: "Open Sans", Roboto, "Segoe UI", system-ui, sans-serif;
+  --or-fs-xs: 0.8rem;   /* 13.6px */
+  --or-fs-sm: 0.9rem;   /* 15.3px */
+  --or-fs-md: 1rem;     /* 17px  */
+  --or-fs-lg: 1.25rem;  /* 21.3px */
+  --or-fs-xl: 1.5625rem;/* 26.6px */
+  --or-fs-2xl: 1.953rem;/* 33.2px */
+  --or-fs-3xl: 2.441rem;/* 41.5px */
+  --or-lh: 1.55;
+  --or-lh-tight: 1.2;
+  --or-measure: 68ch;
+
+  /* space and shape */
+  --or-s1: 4px; --or-s2: 8px; --or-s3: 12px; --or-s4: 16px;
+  --or-s5: 24px; --or-s6: 32px; --or-s7: 48px; --or-s8: 72px;
+  --or-radius-sm: 6px;   /* controls */
+  --or-radius: 12px;     /* figure cards */
+  --or-band: 6px;        /* height of the red institutional band */
+  --or-shadow: 0 1px 2px rgb(46 43 43 / 0.06), 0 6px 18px -8px rgb(46 43 43 / 0.14);
+}
+
+html { font-size: 17px; }
+@media (max-width: 480px) { html { font-size: 16px; } }
+
+body {
+  margin: 0;
+  background: var(--or-page);
+  color: var(--or-text);
+  font-family: var(--or-font);
+  font-size: var(--or-fs-md);
+  line-height: var(--or-lh);
+  -webkit-text-size-adjust: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid var(--or-teal-deep);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}
+
+/* ---- shared page frame ---------------------------------------------------
+   A thin red band, then a white bar with the way back to the hub and the
+   language switch. Same on every page of the site. */
+
+.or-band { height: var(--or-band); background: var(--or-red); }
+
+.or-site {
+  background: var(--or-surface);
+  border-bottom: 1px solid var(--or-line);
+}
+.or-site-in {
+  width: min(1160px, 100% - 36px);
+  margin: 0 auto;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--or-s4);
+  flex-wrap: wrap;
+  padding: var(--or-s2) 0;
+}
+.or-home {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--or-s2);
+  color: var(--or-ink);
+  font-weight: 700;
+  font-size: var(--or-fs-md);
+  text-decoration: none;
+  border-radius: var(--or-radius-sm);
+  padding: var(--or-s1) var(--or-s2) var(--or-s1) 0;
+}
+.or-home svg { width: 18px; height: 18px; flex: none; stroke: var(--or-red); }
+.or-home:hover { color: var(--or-red-deep); }
+.or-home[aria-current="page"] { pointer-events: none; }
+.or-home[aria-current="page"] svg { display: none; }
+
+.or-lang {
+  display: inline-flex;
+  border: 1px solid var(--or-line);
+  border-radius: var(--or-radius-sm);
+  overflow: hidden;
+  background: var(--or-surface);
+}
+.or-lang button {
+  font: 600 var(--or-fs-xs)/1 var(--or-font);
+  padding: 9px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--or-text);
+  cursor: pointer;
+}
+.or-lang button + button { border-left: 1px solid var(--or-line); }
+.or-lang button:hover { color: var(--or-ink); background: var(--or-page); }
+.or-lang button[aria-pressed="true"] { background: var(--or-ink); color: var(--or-surface); }
+.or-lang button:focus-visible { outline-offset: -3px; }
+
+.or-title {
+  font-size: clamp(var(--or-fs-2xl), 3.6vw, var(--or-fs-3xl));
+  line-height: var(--or-lh-tight);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--or-ink);
+  margin: 0 0 var(--or-s3);
+  max-width: 24ch;
+  text-wrap: balance;
+}
+.or-lead {
+  margin: 0;
+  max-width: var(--or-measure);
+  font-size: 1.0625rem;
+  color: var(--or-text);
+}
+
+.or-card {
+  background: var(--or-surface);
+  border: 1px solid var(--or-line);
+  border-radius: var(--or-radius);
+  box-shadow: var(--or-shadow);
+}
+
+.or-note {
+  color: var(--or-muted);
+  font-size: var(--or-fs-xs);
+}
+
+.or-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}

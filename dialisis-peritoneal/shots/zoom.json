@@ -1,0 +1,10 @@
+[
+  ["shot", "shots/z-person.png", ".pd-main", 3, [380, 180, 260, 300]],
+  ["shot", "shots/z-bags.png", ".pd-main", 3, [650, 100, 250, 380]],
+  ["click", "[data-stage-btn=\"dwell\"]"],
+  ["wait", 600],
+  ["shot", "shots/z-walker.png", ".pd-main", 2.5, [380, 180, 300, 400]],
+  ["scroll", ".pd-anatomy"],
+  ["wait", 400],
+  ["shot", "shots/z-membrane.png", ".pd-membrane-svg", 2]
+]

@@ -1,0 +1,1 @@
+[["click","[data-lang=es]"],["click",".hd-switch"],["wait",1500],["shot","shots/fig1-hdf.png",".iso-figure"],["scroll",".hd-plate2"],["click","[data-mode=both]"],["wait",4000],["shot","shots/fig2.png",".hd-plate2"],["click","[data-mode=diff]"],["wait",3000],["shot","shots/fig2-diff.png",".hd-plate2"]]

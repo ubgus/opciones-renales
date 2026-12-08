@@ -1,0 +1,12 @@
+import { writeFileSync } from "node:fs";
+import * as k from "../kit/iso-kit.mjs";
+import { MATERIAL_CSS } from "../src/materials.mjs";
+import { overviewSpecimen } from "../src/overview.mjs";
+import { closeupSpecimen, CLOSEUP_VIEW } from "../src/closeup.mjs";
+const t0 = Date.now();
+const only = process.argv[2];
+const parts = [];
+if (!only || only === "ov") parts.push(overviewSpecimen().svg);
+if (!only || only === "cu") for (const s of closeupSpecimen().scenes) parts.push(`<svg class="iso-svg" viewBox="0 0 ${CLOSEUP_VIEW.w} ${CLOSEUP_VIEW.h}">${s.svg}</svg>`);
+writeFileSync(new URL("./preview.html", import.meta.url), `<!doctype html><meta charset=utf-8><style>${k.ISO_CSS}${MATERIAL_CSS} body{margin:0;width:1200px} .cell{width:600px}</style><div class="iso" data-theme="light" style="background:#fffaf2;display:flex;flex-wrap:wrap;width:1200px">${parts.map((s) => `<div class="cell">${s}</div>`).join("")}</div>`);
+console.log("preview", ((Date.now() - t0) / 1000).toFixed(1) + "s");

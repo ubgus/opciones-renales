@@ -1,0 +1,16 @@
+[
+  ["wait", 600],
+  ["click", "[data-mark=\"healthy\"]"],
+  ["wait", 300],
+  ["shot", "shots/pg-healthy.png", ".kd-figs", 1],
+  ["click", "[data-mark=\"early\"]"],
+  ["wait", 300],
+  ["shot", "shots/k-early.png", ".kd-kidney-svg", 1.5],
+  ["click", "[data-mark=\"advanced\"]"],
+  ["wait", 300],
+  ["shot", "shots/k-advanced.png", ".kd-kidney-svg", 1.5],
+  ["click", "[data-mark=\"end\"]"],
+  ["wait", 300],
+  ["shot", "shots/pg-end.png", ".kd-figs", 1],
+  ["shot", "shots/k-end.png", ".kd-kidney-svg", 1.5]
+]

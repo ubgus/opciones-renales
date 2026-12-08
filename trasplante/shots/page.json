@@ -1,0 +1,19 @@
+[
+  ["wait", 1200],
+  ["shot", "shots/pg-top.png", ".kt-figs", 1],
+  ["click", "[data-next]"],
+  ["wait", 900],
+  ["shot", "shots/pg-vein.png", ".kt-fig2", 1.5],
+  ["click", "[data-next]"],
+  ["wait", 900],
+  ["shot", "shots/pg-artery.png", ".kt-fig2", 1.5],
+  ["click", "[data-next]"],
+  ["wait", 1200],
+  ["shot", "shots/pg-flow.png", ".kt-fig2", 1.5],
+  ["click", "[data-next]"],
+  ["wait", 1500],
+  ["shot", "shots/pg-ureter.png", ".kt-fig2", 1.5],
+  ["click", "[data-lang=\"es\"]"],
+  ["wait", 300],
+  ["shot", "shots/pg-es.png", ".kt-page", 0.8]
+]

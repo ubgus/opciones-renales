@@ -1,0 +1,7 @@
+[
+  ["wait", 400],
+  ["click", "[data-mark=\"healthy\"]"],
+  ["wait", 300],
+  ["shot", "shots/z2-slice.png", ".kd-kidney-svg", 4, [370, 170, 220, 120]],
+  ["shot", "shots/z2-whole.png", ".kd-kidney-svg", 4, [140, 70, 150, 180]]
+]

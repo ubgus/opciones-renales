@@ -1,0 +1,7 @@
+[
+  ["shot", "shots/m-drain.png", ".pd-plate", 2],
+  ["scroll", ".pd-anatomy"],
+  ["wait", 400],
+  ["shot", "shots/m-abdomen.png", ".pd-abdomen-svg", 2],
+  ["eval", "document.documentElement.scrollWidth + ' vs ' + innerWidth"]
+]
