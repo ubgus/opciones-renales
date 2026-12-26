@@ -39,8 +39,9 @@ test("tones fade from red-brown to pale", () => {
   assert.equal(tonesAt(1)[0], "#dbbfa6");
 });
 
-test("slider stops the tour; play resumes; cysts toggle", () => {
-  let s = advance(createState(), 1);
+test("starts healthy and still; slider stops play; play resumes; cysts toggle", () => {
+  assert.equal(advance(createState(), 1).t, 0);
+  let s = advance(togglePlay(createState()), 1);
   assert.ok(s.t > 0);
   s = setT(s, 0.4);
   assert.equal(s.playing, false);

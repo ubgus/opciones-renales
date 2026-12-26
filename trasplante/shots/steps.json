@@ -1,0 +1,1 @@
+[["wait",800],["shot","shots/steps.png",".kt-figure",1],["eval","for(let i=0;i<4;i++)document.querySelector(\"[data-next]\").click();1"],["wait",1500],["shot","shots/steps5.png",".kt-figure",1]]

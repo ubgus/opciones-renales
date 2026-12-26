@@ -1,0 +1,12 @@
+[
+  ["wait", 1500],
+  ["key", "p", ".v3-canvas"],
+  ["eval", "document.querySelector('[data-pause-label]').textContent + ' | pressed ' + document.querySelector('[data-pause]').getAttribute('aria-pressed')"],
+  ["click", "[data-lang=\"va\"]"],
+  ["wait", 300],
+  ["eval", "[document.title, document.querySelector('.v3-views').getAttribute('aria-label'), document.querySelector('[data-pause-label]').textContent].join(' | ')"],
+  ["click", ".v3-canvas", 0.3, 0.68],
+  ["wait", 300],
+  ["eval", "document.querySelector('[data-readout]').textContent"],
+  ["shot", "shots/fixes.png", ".v3-figure", 0.8]
+]

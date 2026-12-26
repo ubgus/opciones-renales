@@ -1,0 +1,1 @@
+[["wait",1500],["eval","document.documentElement.scrollWidth+\"/\"+innerWidth"],["shot","shots/lead-390.png","body",1]]

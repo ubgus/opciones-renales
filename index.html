@@ -48,15 +48,20 @@
   th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--or-line);vertical-align:top}
   th{font-size:var(--or-fs-sm);color:var(--or-ink);background:var(--or-surface)}
   tr:last-child td{border-bottom:0}
-  td:first-child{font-weight:600;white-space:nowrap;color:var(--or-ink)}
-  .sim{background:var(--or-ink);color:#f4f2f2;border-radius:var(--or-radius);padding:var(--or-s5);margin-top:var(--or-s4)}
-  .sim h3{margin:0 0 var(--or-s1);color:#fff}
-  .sim p{color:#c9c4c4;font-size:var(--or-fs-sm);margin:0 0 var(--or-s3)}
-  .sim label{font-weight:600;font-size:var(--or-fs-sm)}
-  .sim input[type=range]{width:100%;accent-color:#5fc2b6;margin:6px 0 16px}
-  .sim .out{display:flex;gap:var(--or-s5);flex-wrap:wrap;margin-top:6px}
-  .sim .out b{font-size:var(--or-fs-xl);display:block}
-  .sim .out span{color:#c9c4c4;font-size:var(--or-fs-xs)}
+  tr:last-child th{border-bottom:0}
+  .cell-label{display:none}
+  @media(max-width:760px){
+    .compare,.compare tbody,.compare tr,.compare th,.compare td{display:block}
+    .compare{border:0;background:none;overflow:visible}
+    .compare thead{display:none}
+    .compare tr{background:var(--or-surface);border:1px solid var(--or-line);border-radius:var(--or-radius);margin:0 0 var(--or-s4);overflow:hidden}
+    .compare th{font-size:var(--or-fs-md)}
+    .compare td{padding:10px 14px}
+    .compare tr:last-child th{border-bottom:1px solid var(--or-line)}
+    .compare tr td{border-bottom:1px solid var(--or-line)}
+    .compare tr td:last-child{border-bottom:0}
+    .cell-label{display:block;font-size:var(--or-fs-xs);font-weight:600;color:var(--or-muted)}
+  }
   .disclaimer{background:var(--or-surface);border:1px solid var(--or-line);border-left:4px solid var(--or-red);border-radius:var(--or-radius-sm);padding:var(--or-s4) var(--or-s5);font-size:var(--or-fs-sm);margin-top:var(--or-s6)}
   .disclaimer b{color:var(--or-ink)}
   footer{padding:var(--or-s6) 0 var(--or-s8);color:var(--or-muted);font-size:var(--or-fs-xs);border-top:1px solid var(--or-line)}
@@ -84,6 +89,7 @@
 
 <div class="wrap">
 <nav class="toc" aria-label="Sections">
+  <a href="#kidneys" data-i18n="nav-kidneys"></a>
   <a href="#why" data-i18n="nav-why"></a>
   <a href="#hd" data-i18n="nav-hd"></a>
   <a href="#pd" data-i18n="nav-pd"></a>
@@ -92,10 +98,26 @@
   <a href="#compare" data-i18n="nav-compare"></a>
 </nav>
 
+<!-- ============ WHAT KIDNEYS DO ============ -->
+<section id="kidneys">
+  <h2 data-i18n="hub-funcion-renal-h"></h2>
+  <p class="lede" data-i18n="why-lede"></p>
+  <div class="duo">
+    <a class="shot or-card" href="funcion-renal/index.html">
+      <div class="shot-img"><img src="img/funcion-renal.png" alt="" loading="lazy"></div>
+      <div class="shot-cap"><h3 data-i18n="kidneys-card-h"></h3><p data-i18n="hub-funcion-renal-p"></p><span class="shot-cta" data-i18n="open"></span></div>
+    </a>
+    <ul class="points">
+      <li data-i18n="kidneys-li1"></li>
+      <li data-i18n="kidneys-li2"></li>
+      <li data-i18n="kidneys-li3"></li>
+    </ul>
+  </div>
+</section>
+
 <!-- ============ WHY ============ -->
 <section id="why">
   <h2 data-i18n="why-h"></h2>
-  <p class="lede" data-i18n="why-lede"></p>
   <div class="duo">
     <div>
       <p data-i18n="why-p1"></p>
@@ -157,6 +179,10 @@
       <div class="shot-img"><img src="img/dialisis-peritoneal.png" alt="" loading="lazy"></div>
       <div class="shot-cap"><h3 data-i18n="hub-dialisis-peritoneal-h"></h3><p data-i18n="hub-dialisis-peritoneal-p"></p><span class="shot-cta" data-i18n="open"></span></div>
     </a>
+    <a class="shot or-card" href="dialisis-peritoneal-3d/index.html">
+      <div class="shot-img"><img src="img/dialisis-peritoneal-3d.png" alt="" loading="lazy"></div>
+      <div class="shot-cap"><h3 data-i18n="hub-dialisis-peritoneal-3d-h"></h3><p data-i18n="hub-dialisis-peritoneal-3d-p"></p><span class="shot-cta" data-i18n="open"></span></div>
+    </a>
     <a class="shot or-card" href="dialisis-peritoneal-automatizada/index.html">
       <div class="shot-img"><img src="img/dialisis-peritoneal-automatizada.png" alt="" loading="lazy"></div>
       <div class="shot-cap"><h3 data-i18n="hub-dialisis-peritoneal-automatizada-h"></h3><p data-i18n="hub-dialisis-peritoneal-automatizada-p"></p><span class="shot-cta" data-i18n="open"></span></div>
@@ -170,7 +196,7 @@
   <h2 data-i18n="tx-h"></h2>
   <p class="lede" data-i18n="tx-lede"></p>
   <div class="duo">
-    <a class="shot or-card" href="trasplante/index.html">
+    <a class="shot or-card" href="trasplante-3d/index.html">
       <div class="shot-img"><img src="img/trasplante.png" alt="" loading="lazy"></div>
       <div class="shot-cap"><h3 data-i18n="hub-trasplante-h"></h3><p data-i18n="hub-trasplante-p"></p><span class="shot-cta" data-i18n="open"></span></div>
     </a>
@@ -206,38 +232,19 @@
 
 <!-- ============ COMPARE ============ -->
 <section id="compare">
-  <h2 data-i18n="cmp-h"></h2>
+  <h2 id="cmp-h" data-i18n="cmp-h"></h2>
   <p class="lede" data-i18n="cmp-lede"></p>
-  <div style="overflow-x:auto">
-  <table>
-    <thead><tr>
-      <th></th>
-      <th data-i18n="cmp-hd"></th>
-      <th data-i18n="cmp-pd"></th>
-      <th data-i18n="cmp-tx"></th>
-      <th data-i18n="cmp-cc"></th>
-    </tr></thead>
-    <tbody>
-      <tr><td data-i18n="cmp-r-where"></td><td data-i18n="cmp-hd-where"></td><td data-i18n="cmp-pd-where"></td><td data-i18n="cmp-tx-where"></td><td data-i18n="cmp-cc-where"></td></tr>
-      <tr><td data-i18n="cmp-r-time"></td><td data-i18n="cmp-hd-time"></td><td data-i18n="cmp-pd-time"></td><td data-i18n="cmp-tx-time"></td><td data-i18n="cmp-cc-time"></td></tr>
-      <tr><td data-i18n="cmp-r-body"></td><td data-i18n="cmp-hd-body"></td><td data-i18n="cmp-pd-body"></td><td data-i18n="cmp-tx-body"></td><td data-i18n="cmp-cc-body"></td></tr>
-      <tr><td data-i18n="cmp-r-diet"></td><td data-i18n="cmp-hd-diet"></td><td data-i18n="cmp-pd-diet"></td><td data-i18n="cmp-tx-diet"></td><td data-i18n="cmp-cc-diet"></td></tr>
+  <!-- one row per treatment; on phones each row becomes a card. The roles keep it
+       a table for screen readers when CSS changes its display. -->
+  <table class="compare" role="table" aria-labelledby="cmp-h">
+    <thead role="rowgroup"><tr role="row"><td role="cell"></td><th role="columnheader" scope="col" data-i18n="cmp-r-where"></th><th role="columnheader" scope="col" data-i18n="cmp-r-time"></th><th role="columnheader" scope="col" data-i18n="cmp-r-body"></th><th role="columnheader" scope="col" data-i18n="cmp-r-diet"></th></tr></thead>
+    <tbody role="rowgroup">
+      <tr role="row"><th role="rowheader" scope="row" data-i18n="cmp-hd"></th><td role="cell"><span class="cell-label" data-i18n="cmp-r-where" aria-hidden="true"></span><span data-i18n="cmp-hd-where"></span></td><td role="cell"><span class="cell-label" data-i18n="cmp-r-time" aria-hidden="true"></span><span data-i18n="cmp-hd-time"></span></td><td role="cell"><span class="cell-label" data-i18n="cmp-r-body" aria-hidden="true"></span><span data-i18n="cmp-hd-body"></span></td><td role="cell"><span class="cell-label" data-i18n="cmp-r-diet" aria-hidden="true"></span><span data-i18n="cmp-hd-diet"></span></td></tr>
+      <tr role="row"><th role="rowheader" scope="row" data-i18n="cmp-pd"></th><td role="cell"><span class="cell-label" data-i18n="cmp-r-where" aria-hidden="true"></span><span data-i18n="cmp-pd-where"></span></td><td role="cell"><span class="cell-label" data-i18n="cmp-r-time" aria-hidden="true"></span><span data-i18n="cmp-pd-time"></span></td><td role="cell"><span class="cell-label" data-i18n="cmp-r-body" aria-hidden="true"></span><span data-i18n="cmp-pd-body"></span></td><td role="cell"><span class="cell-label" data-i18n="cmp-r-diet" aria-hidden="true"></span><span data-i18n="cmp-pd-diet"></span></td></tr>
+      <tr role="row"><th role="rowheader" scope="row" data-i18n="cmp-tx"></th><td role="cell"><span class="cell-label" data-i18n="cmp-r-where" aria-hidden="true"></span><span data-i18n="cmp-tx-where"></span></td><td role="cell"><span class="cell-label" data-i18n="cmp-r-time" aria-hidden="true"></span><span data-i18n="cmp-tx-time"></span></td><td role="cell"><span class="cell-label" data-i18n="cmp-r-body" aria-hidden="true"></span><span data-i18n="cmp-tx-body"></span></td><td role="cell"><span class="cell-label" data-i18n="cmp-r-diet" aria-hidden="true"></span><span data-i18n="cmp-tx-diet"></span></td></tr>
+      <tr role="row"><th role="rowheader" scope="row" data-i18n="cmp-cc"></th><td role="cell"><span class="cell-label" data-i18n="cmp-r-where" aria-hidden="true"></span><span data-i18n="cmp-cc-where"></span></td><td role="cell"><span class="cell-label" data-i18n="cmp-r-time" aria-hidden="true"></span><span data-i18n="cmp-cc-time"></span></td><td role="cell"><span class="cell-label" data-i18n="cmp-r-body" aria-hidden="true"></span><span data-i18n="cmp-cc-body"></span></td><td role="cell"><span class="cell-label" data-i18n="cmp-r-diet" aria-hidden="true"></span><span data-i18n="cmp-cc-diet"></span></td></tr>
     </tbody>
   </table>
-  </div>
-
-  <!-- Interactive simulator -->
-  <div class="sim">
-    <h3 data-i18n="sim-h"></h3>
-    <p data-i18n="sim-p"></p>
-    <label for="hrs"><span data-i18n="sim-lbl"></span>: <span id="hrs-val">4</span> h</label>
-    <input type="range" id="hrs" min="1" max="8" step="0.5" value="4">
-    <canvas id="clearCanvas" width="880" height="220" style="width:100%;height:auto;border-radius:8px;background:#3a3535" aria-label="Chart of toxin clearance versus dialysis time"></canvas>
-    <div class="out">
-      <div><b id="out-clear">—</b><span data-i18n="sim-clear"></span></div>
-      <div><b id="out-note">—</b><span data-i18n="sim-note"></span></div>
-    </div>
-  </div>
 
   <div class="disclaimer">
     <b data-i18n="disc-h"></b> <span data-i18n="disc"></span>
@@ -254,12 +261,21 @@
 // ---------- i18n ----------
 const I18N = {
   "open":{es:"Abrir la explicación ilustrada",va:"Obrir l'explicació il·lustrada",en:"Open the illustrated explainer"},
+  "nav-kidneys":{es:"Qué hacen los riñones",va:"Què fan els ronyons",en:"What kidneys do"},
+  "hub-funcion-renal-h":{es:"Qué hacen tus riñones",va:"Què fan els teus ronyons",en:"What your kidneys do"},
+  "kidneys-card-h":{es:"De la sangre a la orina, en cuatro pasos",va:"De la sang a l'orina, en quatre passos",en:"From blood to urine, in four steps"},
+  "hub-funcion-renal-p":{es:"Mira un riñón por dentro, un filtro ampliado y qué puedes notar cuando fallan.",va:"Mira un ronyó per dins, un filtre ampliat i què pots notar quan fallen.",en:"See inside a kidney, one filter up close, and what you may notice when they fail."},
+  "kidneys-li1":{es:"Limpian la sangre: los desechos y el agua sobrante salen con la orina.",va:"Netegen la sang: els residus i l'aigua sobrant ixen amb l'orina.",en:"They clean the blood: waste and extra water leave in the urine."},
+  "kidneys-li2":{es:"Devuelven a la sangre casi toda el agua y lo que el cuerpo necesita.",va:"Tornen a la sang quasi tota l'aigua i el que el cos necessita.",en:"They return most of the water, and what the body needs, to the blood."},
+  "kidneys-li3":{es:"Envían señales que ayudan a controlar la tensión, a fabricar glóbulos rojos y a cuidar los huesos.",va:"Envien senyals que ajuden a controlar la tensió, a fabricar glòbuls rojos i a cuidar els ossos.",en:"They send signals that help control blood pressure, make red blood cells and look after the bones."},
   "hub-dano-renal-h":{es:"Cómo cambian los riñones en la insuficiencia renal",va:"Com canvien els ronyons en la insuficiència renal",en:"How kidneys change in kidney failure"},
   "hub-dano-renal-p":{es:"Del riñón sano a la fase terminal, a simple vista y al microscopio.",va:"Del ronyó sa a la fase terminal, a simple vista i al microscopi.",en:"From a healthy kidney to end stage, by eye and under the microscope."},
   "hub-hemodialisis-h":{es:"Cómo limpia la sangre una máquina de diálisis",va:"Com neteja la sang una màquina de diàlisi",en:"How a dialysis machine cleans your blood"},
   "hub-hemodialisis-p":{es:"Sigue la sangre por la máquina y mira qué pasa dentro del filtro.",va:"Seguix la sang per la màquina i mira què passa dins del filtre.",en:"Follow your blood through the machine and see what happens inside the filter."},
   "hub-dialisis-peritoneal-h":{es:"Diálisis peritoneal en casa",va:"Diàlisi peritoneal a casa",en:"Peritoneal dialysis at home"},
   "hub-dialisis-peritoneal-p":{es:"Los tres pasos de un recambio: drenar, llenar y esperar.",va:"Els tres passos d'un intercanvi: drenar, omplir i esperar.",en:"The three steps of an exchange: drain, fill and dwell."},
+  "hub-dialisis-peritoneal-3d-h":{es:"Diálisis peritoneal: dentro del abdomen en 3D",va:"Diàlisi peritoneal: dins de l'abdomen en 3D",en:"Peritoneal dialysis: inside the abdomen in 3D"},
+  "hub-dialisis-peritoneal-3d-p":{es:"Gira el abdomen, sigue el catéter y mira cómo pasan los desechos al líquido.",va:"Gira l'abdomen, seguix el catèter i mira com passen els residus al líquid.",en:"Turn the abdomen, follow the catheter and see waste pass into the fluid."},
   "hub-dialisis-peritoneal-automatizada-h":{es:"Diálisis peritoneal automatizada durante la noche",va:"Diàlisi peritoneal automatitzada durant la nit",en:"Automated peritoneal dialysis overnight"},
   "hub-dialisis-peritoneal-automatizada-p":{es:"Una cicladora junto a la cama hace los recambios mientras duermes.",va:"Una cicladora al costat del llit fa els intercanvis mentre dorms.",en:"A cycler beside the bed does the exchanges while you sleep."},
   "hub-trasplante-h":{es:"Trasplante de riñón: dónde se coloca el riñón nuevo",va:"Trasplantament de ronyó: on es col·loca el ronyó nou",en:"Kidney transplant: where the new kidney goes"},
@@ -270,81 +286,71 @@ const I18N = {
   "nav-hd":{en:"Hemodialysis",es:"Hemodiálisis",va:"Hemodiàlisi"},
   "nav-pd":{en:"Peritoneal dialysis",es:"Diálisis peritoneal",va:"Diàlisi peritoneal"},
   "nav-tx":{en:"Transplant",es:"Trasplante",va:"Trasplantament"},
-  "nav-cc":{en:"Conservative care",es:"Cuidado conservador",va:"Cura conservadora"},
+  "nav-cc":{en:"Conservative care",es:"Cuidado conservador",va:"Tractament conservador"},
   "nav-compare":{en:"Compare options",es:"Comparar opciones",va:"Comparar opcions"},
-  "why-h":{en:"Why treatment becomes necessary",es:"Por qué se vuelve necesario el tratamiento"},
-  "why-lede":{en:"Healthy kidneys filter waste, balance water and salts, and help control blood pressure and red blood cell production.",es:"Los riñones sanos filtran los desechos, equilibran el agua y las sales, y ayudan a controlar la presión arterial y la producción de glóbulos rojos."},
-  "why-p1":{en:"When kidneys lose most of their function (usually below 10–15%), waste and extra fluid build up in the blood. This is called kidney failure, or end-stage kidney disease.",es:"Cuando los riñones pierden la mayor parte de su función (generalmente por debajo del 10–15%), los desechos y el líquido extra se acumulan en la sangre. Esto se llama insuficiencia renal o enfermedad renal terminal."},
-  "why-p2":{en:"“Renal replacement therapy” simply means: a treatment that takes over the kidneys' filtering job. There are four paths — three active treatments and one supportive choice.",es:"«Terapia de reemplazo renal» significa, sencillamente, un tratamiento que asume el trabajo de filtrado de los riñones. Hay cuatro caminos: tres tratamientos activos y una opción de apoyo."},
-  "why-facts-h":{en:"Key idea",es:"Idea clave"},
-  "why-facts":{en:"None of these options is a cure — each is a different way to live well with kidney failure. The right choice depends on your health, lifestyle and preferences, discussed with your care team.",es:"Ninguna opción es una cura: cada una es una forma diferente de vivir bien con la insuficiencia renal. La elección correcta depende de tu salud, estilo de vida y preferencias, conversados con tu equipo médico."},
-  "hd-h":{en:"Hemodialysis",es:"Hemodiálisis"},
-  "hd-lede":{en:"Your blood is circulated through a special filter (a “dialyzer” or artificial kidney) that removes waste and extra water, then returned to your body.",es:"Tu sangre circula por un filtro especial («dializador» o riñón artificial) que elimina los desechos y el agua sobrante, y luego regresa a tu cuerpo."},
-  "hd-p1":{en:"Blood leaves through a vascular access — usually a fistula created in the arm by joining an artery and a vein. Inside the dialyzer, blood and a cleansing fluid (dialysate) flow on opposite sides of a thin membrane; waste crosses over, blood cells stay in.",es:"La sangre sale por un acceso vascular, normalmente una fístula creada en el brazo uniendo una arteria y una vena. Dentro del dializador, la sangre y un líquido limpiador (diálisis) fluyen a ambos lados de una membrana delgada; los desechos cruzan, las células sanguíneas se quedan."},
-  "hd-li1":{en:"In-center: typically 3 sessions per week, about 4 hours each, at a clinic.",es:"En centro: generalmente 3 sesiones por semana, de unas 4 horas cada una, en una clínica."},
-  "hd-li2":{en:"Home hemodialysis: the same treatment done by you (with training and support), often more frequent and shorter sessions.",es:"Hemodiálisis domiciliaria: el mismo tratamiento hecho por ti (con capacitación y apoyo), a menudo con sesiones más frecuentes y cortas."},
-  "hd-li3":{en:"Needles are used at each session; most people find them easier with time.",es:"Se usan agujas en cada sesión; a la mayoría se le hace más fácil con el tiempo."},
-  "hd-facts-h":{en:"Good to know",es:"Bueno saberlo"},
-  "hd-facts":{en:"The machine does the filtering, but your diet and fluid limits still matter. Missed sessions are the strongest predictor of feeling unwell between treatments.",es:"La máquina hace el filtrado, pero tu dieta y los límites de líquidos siguen siendo importantes. Perderse sesiones es el mayor predictor de sentirse mal entre tratamientos."},
-  "pd-h":{en:"Peritoneal dialysis",es:"Diálisis peritoneal"},
-  "pd-lede":{en:"Instead of a machine filtering your blood, the lining of your own belly (the peritoneum) acts as the filter.",es:"En lugar de una máquina que filtre tu sangre, el recubrimiento de tu propio abdomen (el peritoneo) actúa como filtro."},
-  "pd-p1":{en:"A soft catheter, placed in the belly in a small operation, lets sterile fluid flow in and dwell for a few hours. Waste moves from the blood vessels of the peritoneum into the fluid, which is then drained out and replaced. This cycle is called an exchange.",es:"Un catéter suave, colocado en el abdomen en una pequeña cirugía, permite que un líquido estéril entre y permanezca unas horas. Los desechos pasan de los vasos sanguíneos del peritoneo al líquido, que luego se drena y se repone. Este ciclo se llama recambio."},
-  "pd-li1":{en:"CAPD (manual): you do 3–5 exchanges per day, each taking about 30–40 minutes.",es:"DPCA (manual): haces de 3 a 5 recambios al día, cada uno de unos 30–40 minutos."},
-  "pd-li2":{en:"APD (with a machine): a cycler does the exchanges overnight while you sleep.",es:"DPA (con máquina): una cicladora hace los recambios durante la noche mientras duermes."},
-  "pd-facts-h":{en:"Good to know",es:"Bueno saberlo"},
-  "pd-facts":{en:"No needles, more independence, and easier travel — but strict hygiene at every exchange is essential to prevent infection (peritonitis).",es:"Sin agujas, más independencia y viajes más fáciles, pero la higiene estricta en cada recambio es esencial para prevenir infecciones (peritonitis)."},
-  "tx-h":{en:"Kidney transplant",es:"Trasplante de riñón"},
-  "tx-lede":{en:"A healthy kidney from a donor (living or deceased) is placed in your body and does the filtering work on its own.",es:"Un riñón sano de un donante (vivo o fallecido) se coloca en tu cuerpo y hace el trabajo de filtrado por sí solo."},
-  "tx-p1":{en:"A transplant is the option that most closely replaces normal kidney function — most people get more energy, fewer food limits and more freedom than on dialysis. It usually requires being on a waiting list, matched by blood type, tissue type and other factors.",es:"El trasplante es la opción que más se acerca a la función renal normal: la mayoría recupera energía, tiene menos restricciones de comida y más libertad que en diálisis. Por lo general requiere estar en lista de espera, con emparejamiento por tipo de sangre, tipo de tejido y otros factores."},
-  "tx-li1":{en:"You will take anti-rejection medicines every day, for as long as the transplant works.",es:"Tomarás medicamentos antirrechazo todos los días, mientras el trasplante funcione."},
-  "tx-li2":{en:"A transplant may not happen right away — dialysis is often the bridge while you wait.",es:"El trasplante puede no suceder de inmediato: la diálisis suele ser el puente mientras esperas."},
-  "tx-facts-h":{en:"Good to know",es:"Bueno saberlo"},
-  "tx-facts":{en:"A living-donor kidney often works sooner and lasts longer than one from a deceased donor. Your own kidneys are usually left in place.",es:"Un riñón de donante vivo suele funcionar antes y durar más que uno de donante fallecido. Tus propios riñones normalmente se dejan en su lugar."},
-  "cc-h":{en:"Conservative (non-dialytic) care",es:"Cuidado conservador (sin diálisis)"},
-  "cc-lede":{en:"A legitimate, supported choice: treating symptoms and protecting quality of life without dialysis or transplant.",es:"Una opción legítima y con respaldo: tratar los síntomas y proteger la calidad de vida sin diálisis ni trasplante."},
-  "cc-p1":{en:"For some people — because of age, other illnesses, or personal values — dialysis may not improve or lengthen life meaningfully. Conservative care focuses on comfort, symptom control, blood pressure and anemia management, and emotional and family support.",es:"Para algunas personas —por edad, otras enfermedades o valores personales— la diálisis podría no mejorar ni prolongar la vida de forma significativa. El cuidado conservador se centra en la comodidad, el control de síntomas, el manejo de la presión arterial y la anemia, y el apoyo emocional y familiar."},
-  "cc-p2":{en:"Choosing conservative care is not “giving up.” It is an active plan of care made with your team, and it can be revisited at any time.",es:"Elegir el cuidado conservador no es «rendirse». Es un plan de cuidado activo hecho con tu equipo, y puede revisarse en cualquier momento."},
-  "cc-facts-h":{en:"Good to know",es:"Bueno saberlo"},
-  "cc-facts":{en:"You can change your mind and start dialysis later, as long as it remains medically possible.",es:"Puedes cambiar de opinión e iniciar diálisis más adelante, siempre que siga siendo médicamente posible."},
-  "cmp-h":{en:"Comparing the options",es:"Comparando las opciones"},
-  "cmp-lede":{en:"A side-by-side summary. “Best” depends entirely on your situation — this table is a starting point for the conversation with your team.",es:"Un resumen lado a lado. «La mejor» depende enteramente de tu situación; esta tabla es un punto de partida para conversar con tu equipo."},
-  "cmp-hd":{en:"Hemodialysis",es:"Hemodiálisis"},
-  "cmp-pd":{en:"Peritoneal dialysis",es:"Diálisis peritoneal"},
-  "cmp-tx":{en:"Transplant",es:"Trasplante"},
-  "cmp-cc":{en:"Conservative care",es:"Cuidado conservador"},
-  "cmp-r-where":{en:"Where",es:"Dónde"},
-  "cmp-hd-where":{en:"Clinic or home",es:"Clínica o casa"},
-  "cmp-pd-where":{en:"Home",es:"Casa"},
-  "cmp-tx-where":{en:"One surgery, then home",es:"Una cirugía, luego casa"},
-  "cmp-cc-where":{en:"Home",es:"Casa"},
-  "cmp-r-time":{en:"Time commitment",es:"Tiempo"},
-  "cmp-hd-time":{en:"~12 h/week (3 sessions) in center",es:"~12 h/semana (3 sesiones) en centro"},
-  "cmp-pd-time":{en:"30–40 min × 3–5 exchanges daily, or overnight",es:"30–40 min × 3–5 recambios al día, o durante la noche"},
-  "cmp-tx-time":{en:"Recovery weeks; then routine checkups",es:"Semanas de recuperación; luego controles"},
-  "cmp-cc-time":{en:"Regular visits, no sessions",es:"Visitas regulares, sin sesiones"},
-  "cmp-r-body":{en:"Main physical impact",es:"Impacto físico principal"},
-  "cmp-hd-body":{en:"Needles; blood pressure shifts; fatigue after sessions",es:"Agujas; cambios de presión; fatiga tras sesiones"},
-  "cmp-pd-body":{en:"Catheter care; risk of infection; fluid in belly",es:"Cuidado del catéter; riesgo de infección; líquido en abdomen"},
-  "cmp-tx-body":{en:"Surgery risk; lifelong anti-rejection medicine",es:"Riesgo quirúrgico; antirrechazo de por vida"},
-  "cmp-cc-body":{en:"Symptoms managed with medicines",es:"Síntomas manejados con medicamentos"},
-  "cmp-r-diet":{en:"Diet & fluids",es:"Dieta y líquidos"},
-  "cmp-hd-diet":{en:"Strict limits between sessions",es:"Límites estrictos entre sesiones"},
-  "cmp-pd-diet":{en:"Somewhat more flexible",es:"Algo más flexible"},
-  "cmp-tx-diet":{en:"Much more freedom",es:"Mucha más libertad"},
-  "cmp-cc-diet":{en:"As tolerated",es:"Según tolerancia"},
-  "sim-h":{en:"Try it: dialysis dose and time",es:"Pruébalo: dosis de diálisis y tiempo"},
-  "sim-p":{en:"A simplified model of an idea your nephrologist thinks about constantly: with longer (or more frequent) sessions, more waste is cleared and it builds up less between treatments. This is an illustration of the concept, not medical advice.",es:"Un modelo simplificado de una idea en la que tu nefrólogo piensa constantemente: con sesiones más largas (o más frecuentes), se elimina más desecho y se acumula menos entre tratamientos. Es una ilustración del concepto, no un consejo médico."},
-  "sim-lbl":{en:"Session length",es:"Duración de la sesión"},
-  "sim-clear":{en:"waste cleared per week*",es:"desecho eliminado por semana*"},
-  "sim-note":{en:"build-up between sessions",es:"acumulación entre sesiones"},
+  "why-h":{en:"Why treatment becomes necessary",es:"Por qué se vuelve necesario el tratamiento",va:"Per què cal el tractament"},
+  "why-lede":{en:"Healthy kidneys filter waste, balance water and salts, and help control blood pressure and red blood cell production.",es:"Los riñones sanos filtran los desechos, equilibran el agua y las sales, y ayudan a controlar la presión arterial y la producción de glóbulos rojos.",va:"Els ronyons sans filtren els residus, equilibren l'aigua i les sals, i ajuden a controlar la pressió arterial i la producció de glòbuls rojos."},
+  "why-p1":{en:"When kidneys lose most of their function (usually below 10–15%), waste and extra fluid build up in the blood. This is called kidney failure, or end-stage kidney disease.",es:"Cuando los riñones pierden la mayor parte de su función (generalmente por debajo del 10–15%), los desechos y el líquido extra se acumulan en la sangre. Esto se llama insuficiencia renal o enfermedad renal terminal.",va:"Quan els ronyons perden la major part de la seua funció (generalment per davall del 10–15%), els residus i el líquid sobrant s'acumulen en la sang. Això s'anomena insuficiència renal o malaltia renal terminal."},
+  "why-p2":{en:"“Renal replacement therapy” simply means: a treatment that takes over the kidneys' filtering job. There are four paths — three active treatments and one supportive choice.",es:"«Terapia de reemplazo renal» significa, sencillamente, un tratamiento que asume el trabajo de filtrado de los riñones. Hay cuatro caminos: tres tratamientos activos y una opción de apoyo.",va:"«Teràpia de reemplaçament renal» vol dir, senzillament, un tractament que assumix el treball de filtratge dels ronyons. Hi ha quatre camins: tres tractaments actius i una opció de suport."},
+  "why-facts-h":{en:"Key idea",es:"Idea clave",va:"Idea clau"},
+  "why-facts":{en:"None of these options is a cure — each is a different way to live well with kidney failure. The right choice depends on your health, lifestyle and preferences, discussed with your care team.",es:"Ninguna opción es una cura: cada una es una forma diferente de vivir bien con la insuficiencia renal. La elección correcta depende de tu salud, estilo de vida y preferencias, conversados con tu equipo médico.",va:"Cap opció és una cura: cada una és una manera diferent de viure bé amb la insuficiència renal. L'elecció correcta depén de la teua salut, el teu estil de vida i les teues preferències, parlats amb el teu equip mèdic."},
+  "hd-h":{en:"Hemodialysis",es:"Hemodiálisis",va:"Hemodiàlisi"},
+  "hd-lede":{en:"Your blood is circulated through a special filter (a “dialyzer” or artificial kidney) that removes waste and extra water, then returned to your body.",es:"Tu sangre circula por un filtro especial («dializador» o riñón artificial) que elimina los desechos y el agua sobrante, y luego regresa a tu cuerpo.",va:"La teua sang circula per un filtre especial («dialitzador» o ronyó artificial) que elimina els residus i l'aigua sobrant, i després torna al teu cos."},
+  "hd-p1":{en:"Blood leaves through a vascular access — usually a fistula created in the arm by joining an artery and a vein. Inside the dialyzer, blood and a cleansing fluid (dialysate) flow on opposite sides of a thin membrane; waste crosses over, blood cells stay in.",es:"La sangre sale por un acceso vascular, normalmente una fístula creada en el brazo uniendo una arteria y una vena. Dentro del dializador, la sangre y un líquido limpiador (diálisis) fluyen a ambos lados de una membrana delgada; los desechos cruzan, las células sanguíneas se quedan.",va:"La sang ix per un accés vascular, normalment una fístula creada en el braç unint una artèria i una vena. Dins del dialitzador, la sang i un líquid netejador (líquid de diàlisi) circulen a banda i banda d'una membrana prima; els residus la travessen i les cèl·lules de la sang es queden."},
+  "hd-li1":{en:"In-center: typically 3 sessions per week, about 4 hours each, at a clinic.",es:"En centro: generalmente 3 sesiones por semana, de unas 4 horas cada una, en una clínica.",va:"En un centre: generalment 3 sessions per setmana, d'unes 4 hores cada una, en una clínica."},
+  "hd-li2":{en:"Home hemodialysis: the same treatment done by you (with training and support), often more frequent and shorter sessions.",es:"Hemodiálisis domiciliaria: el mismo tratamiento hecho por ti (con capacitación y apoyo), a menudo con sesiones más frecuentes y cortas.",va:"Hemodiàlisi domiciliària: el mateix tractament fet per tu (amb formació i suport), sovint amb sessions més freqüents i curtes."},
+  "hd-li3":{en:"Needles are used at each session; most people find them easier with time.",es:"Se usan agujas en cada sesión; a la mayoría se le hace más fácil con el tiempo.",va:"S'usen agulles en cada sessió; a la majoria de les persones se'ls fa més fàcil amb el temps."},
+  "hd-facts-h":{en:"Good to know",es:"Bueno saberlo",va:"Convé saber-ho"},
+  "hd-facts":{en:"The machine does the filtering, but your diet and fluid limits still matter. Missed sessions are the strongest predictor of feeling unwell between treatments.",es:"La máquina hace el filtrado, pero tu dieta y los límites de líquidos siguen siendo importantes. Perderse sesiones es el mayor predictor de sentirse mal entre tratamientos.",va:"La màquina fa el filtratge, però la teua dieta i els límits de líquids continuen sent importants. Perdre's sessions és el factor que més prediu trobar-se malament entre tractaments."},
+  "pd-h":{en:"Peritoneal dialysis",es:"Diálisis peritoneal",va:"Diàlisi peritoneal"},
+  "pd-lede":{en:"Instead of a machine filtering your blood, the lining of your own belly (the peritoneum) acts as the filter.",es:"En lugar de una máquina que filtre tu sangre, el recubrimiento de tu propio abdomen (el peritoneo) actúa como filtro.",va:"En lloc d'una màquina que filtre la teua sang, el recobriment del teu propi abdomen (el peritoneu) actua com a filtre."},
+  "pd-p1":{en:"A soft catheter, placed in the belly in a small operation, lets sterile fluid flow in and dwell for a few hours. Waste moves from the blood vessels of the peritoneum into the fluid, which is then drained out and replaced. This cycle is called an exchange.",es:"Un catéter suave, colocado en el abdomen en una pequeña cirugía, permite que un líquido estéril entre y permanezca unas horas. Los desechos pasan de los vasos sanguíneos del peritoneo al líquido, que luego se drena y se repone. Este ciclo se llama recambio.",va:"Un catèter suau, col·locat en l'abdomen en una xicoteta operació, permet que un líquid estèril entre i s'hi quede unes hores. Els residus passen dels vasos sanguinis del peritoneu al líquid, que després es drena i es reposa. Este cicle s'anomena intercanvi."},
+  "pd-li1":{en:"CAPD (manual): you do 3–5 exchanges per day, each taking about 30–40 minutes.",es:"DPCA (manual): haces de 3 a 5 recambios al día, cada uno de unos 30–40 minutos.",va:"DPCA (manual): fas de 3 a 5 intercanvis al dia, cada un d'uns 30–40 minuts."},
+  "pd-li2":{en:"APD (with a machine): a cycler does the exchanges overnight while you sleep.",es:"DPA (con máquina): una cicladora hace los recambios durante la noche mientras duermes.",va:"DPA (amb màquina): una cicladora fa els intercanvis durant la nit mentre dorms."},
+  "pd-facts-h":{en:"Good to know",es:"Bueno saberlo",va:"Convé saber-ho"},
+  "pd-facts":{en:"No needles, more independence, and easier travel — but strict hygiene at every exchange is essential to prevent infection (peritonitis).",es:"Sin agujas, más independencia y viajes más fáciles, pero la higiene estricta en cada recambio es esencial para prevenir infecciones (peritonitis).",va:"Sense agulles, més independència i viatges més fàcils, però la higiene estricta en cada intercanvi és essencial per a previndre infeccions (peritonitis)."},
+  "tx-h":{en:"Kidney transplant",es:"Trasplante de riñón",va:"Trasplantament de ronyó"},
+  "tx-lede":{en:"A healthy kidney from a donor (living or deceased) is placed in your body and does the filtering work on its own.",es:"Un riñón sano de un donante (vivo o fallecido) se coloca en tu cuerpo y hace el trabajo de filtrado por sí solo.",va:"Un ronyó sa d'un donant (viu o mort) es col·loca en el teu cos i fa el treball de filtratge per si sol."},
+  "tx-p1":{en:"A transplant is the option that most closely replaces normal kidney function — most people get more energy, fewer food limits and more freedom than on dialysis. It usually requires being on a waiting list, matched by blood type, tissue type and other factors.",es:"El trasplante es la opción que más se acerca a la función renal normal: la mayoría recupera energía, tiene menos restricciones de comida y más libertad que en diálisis. Por lo general requiere estar en lista de espera, con emparejamiento por tipo de sangre, tipo de tejido y otros factores.",va:"El trasplantament és l'opció que més s'acosta a la funció renal normal: la majoria de les persones recupera energia, té menys restriccions de menjar i més llibertat que en diàlisi. En general cal estar en llista d'espera, amb compatibilitat de grup sanguini, tipus de teixit i altres factors."},
+  "tx-li1":{en:"You will take anti-rejection medicines every day, for as long as the transplant works.",es:"Tomarás medicamentos antirrechazo todos los días, mientras el trasplante funcione.",va:"Prendràs medicaments contra el rebuig tots els dies, mentre el trasplantament funcione."},
+  "tx-li2":{en:"A transplant may not happen right away — dialysis is often the bridge while you wait.",es:"El trasplante puede no suceder de inmediato: la diálisis suele ser el puente mientras esperas.",va:"Pot ser que el trasplantament no arribe de seguida: la diàlisi sol ser el pont mentre esperes."},
+  "tx-facts-h":{en:"Good to know",es:"Bueno saberlo",va:"Convé saber-ho"},
+  "tx-facts":{en:"A living-donor kidney often works sooner and lasts longer than one from a deceased donor. Your own kidneys are usually left in place.",es:"Un riñón de donante vivo suele funcionar antes y durar más que uno de donante fallecido. Tus propios riñones normalmente se dejan en su lugar.",va:"Un ronyó de donant viu sol funcionar abans i durar més que un de donant mort. Els teus propis ronyons normalment es deixen en el seu lloc."},
+  "cc-h":{en:"Conservative (non-dialytic) care",es:"Cuidado conservador (sin diálisis)",va:"Tractament conservador (sense diàlisi)"},
+  "cc-lede":{en:"A legitimate, supported choice: treating symptoms and protecting quality of life without dialysis or transplant.",es:"Una opción legítima y con respaldo: tratar los síntomas y proteger la calidad de vida sin diálisis ni trasplante.",va:"Una opció legítima i amb suport: tractar els símptomes i protegir la qualitat de vida sense diàlisi ni trasplantament."},
+  "cc-p1":{en:"For some people — because of age, other illnesses, or personal values — dialysis may not improve or lengthen life meaningfully. Conservative care focuses on comfort, symptom control, blood pressure and anemia management, and emotional and family support.",es:"Para algunas personas —por edad, otras enfermedades o valores personales— la diálisis podría no mejorar ni prolongar la vida de forma significativa. El cuidado conservador se centra en la comodidad, el control de síntomas, el manejo de la presión arterial y la anemia, y el apoyo emocional y familiar.",va:"Per a algunes persones —per edat, altres malalties o valors personals— la diàlisi podria no millorar ni allargar la vida de manera significativa. El tractament conservador se centra en la comoditat, el control dels símptomes, el control de la pressió arterial i l'anèmia, i el suport emocional i familiar."},
+  "cc-p2":{en:"Choosing conservative care is not “giving up.” It is an active plan of care made with your team, and it can be revisited at any time.",es:"Elegir el cuidado conservador no es «rendirse». Es un plan de cuidado activo hecho con tu equipo, y puede revisarse en cualquier momento.",va:"Triar el tractament conservador no és «rendir-se». És un pla de cures actiu fet amb el teu equip, i es pot revisar en qualsevol moment."},
+  "cc-facts-h":{en:"Good to know",es:"Bueno saberlo",va:"Convé saber-ho"},
+  "cc-facts":{en:"You can change your mind and start dialysis later, as long as it remains medically possible.",es:"Puedes cambiar de opinión e iniciar diálisis más adelante, siempre que siga siendo médicamente posible.",va:"Pots canviar d'opinió i començar la diàlisi més avant, sempre que continue sent mèdicament possible."},
+  "cmp-h":{en:"Comparing the options",es:"Comparando las opciones",va:"Comparar les opcions"},
+  "cmp-lede":{en:"A side-by-side summary. “Best” depends entirely on your situation — this table is a starting point for the conversation with your team.",es:"Un resumen lado a lado. «La mejor» depende enteramente de tu situación; esta tabla es un punto de partida para conversar con tu equipo.",va:"Un resum de costat a costat. «La millor» depén totalment de la teua situació; esta taula és un punt de partida per a parlar amb el teu equip."},
+  "cmp-hd":{en:"Hemodialysis",es:"Hemodiálisis",va:"Hemodiàlisi"},
+  "cmp-pd":{en:"Peritoneal dialysis",es:"Diálisis peritoneal",va:"Diàlisi peritoneal"},
+  "cmp-tx":{en:"Transplant",es:"Trasplante",va:"Trasplantament"},
+  "cmp-cc":{en:"Conservative care",es:"Cuidado conservador",va:"Tractament conservador"},
+  "cmp-r-where":{en:"Where",es:"Dónde",va:"On"},
+  "cmp-hd-where":{en:"Clinic or home",es:"Clínica o casa",va:"Clínica o casa"},
+  "cmp-pd-where":{en:"Home",es:"Casa",va:"Casa"},
+  "cmp-tx-where":{en:"One surgery, then home",es:"Una cirugía, luego casa",va:"Una operació, després casa"},
+  "cmp-cc-where":{en:"Home",es:"Casa",va:"Casa"},
+  "cmp-r-time":{en:"Time commitment",es:"Tiempo",va:"Temps"},
+  "cmp-hd-time":{en:"~12 h/week (3 sessions) in center",es:"~12 h/semana (3 sesiones) en centro",va:"~12 h/setmana (3 sessions) en un centre"},
+  "cmp-pd-time":{en:"30–40 min × 3–5 exchanges daily, or overnight",es:"30–40 min × 3–5 recambios al día, o durante la noche",va:"30–40 min × 3–5 intercanvis al dia, o durant la nit"},
+  "cmp-tx-time":{en:"Recovery weeks; then routine checkups",es:"Semanas de recuperación; luego controles",va:"Setmanes de recuperació; després controls"},
+  "cmp-cc-time":{en:"Regular visits, no sessions",es:"Visitas regulares, sin sesiones",va:"Visites regulars, sense sessions"},
+  "cmp-r-body":{en:"Main physical impact",es:"Impacto físico principal",va:"Impacte físic principal"},
+  "cmp-hd-body":{en:"Needles; blood pressure shifts; fatigue after sessions",es:"Agujas; cambios de presión; fatiga tras sesiones",va:"Agulles; canvis de pressió; cansament després de les sessions"},
+  "cmp-pd-body":{en:"Catheter care; risk of infection; fluid in belly",es:"Cuidado del catéter; riesgo de infección; líquido en abdomen",va:"Cura del catèter; risc d'infecció; líquid en l'abdomen"},
+  "cmp-tx-body":{en:"Surgery risk; lifelong anti-rejection medicine",es:"Riesgo quirúrgico; antirrechazo de por vida",va:"Risc quirúrgic; medicaments contra el rebuig tota la vida"},
+  "cmp-cc-body":{en:"Symptoms managed with medicines",es:"Síntomas manejados con medicamentos",va:"Símptomes controlats amb medicaments"},
+  "cmp-r-diet":{en:"Diet & fluids",es:"Dieta y líquidos",va:"Dieta i líquids"},
+  "cmp-hd-diet":{en:"Strict limits between sessions",es:"Límites estrictos entre sesiones",va:"Límits estrictes entre sessions"},
+  "cmp-pd-diet":{en:"Somewhat more flexible",es:"Algo más flexible",va:"Una mica més flexible"},
+  "cmp-tx-diet":{en:"Much more freedom",es:"Mucha más libertad",va:"Molta més llibertat"},
+  "cmp-cc-diet":{en:"As tolerated",es:"Según tolerancia",va:"Segons tolerància"},
   "disc-h":{en:"Important:",es:"Importante:",va:"Important:"},
   "disc":{en:"This page is educational and does not replace your medical team. Numbers, schedules and options vary from person to person. Always discuss decisions with your nephrologist and care team.",es:"Esta página es educativa y no reemplaza a tu equipo médico. Las cifras, los horarios y las opciones varían de persona a persona. Consulta siempre las decisiones con tu nefrólogo y tu equipo.",va:"Esta pàgina és educativa i no substituïx el teu equip mèdic. Les xifres, els horaris i les opcions varien d'una persona a una altra. Consulta sempre les decisions amb el teu nefròleg i el teu equip."},
   "footer":{en:"Made with care for patients and their families · Illustrations are simplified and not to medical scale.",es:"Hecho con cariño para pacientes y sus familias · Las ilustraciones son simplificadas y no están a escala médica.",va:"Fet amb cura per a pacients i les seues famílies · Les il·lustracions són simplificades i no estan a escala mèdica."},
-  "sim-cleared":{en:"adequate",es:"adecuado"},
-  "sim-cleared-low":{en:"low",es:"bajo"},
-  "sim-cleared-good":{en:"good",es:"bueno"},
-  "sim-note-hi":{en:"high",es:"alta"},
-  "sim-note-low":{en:"low",es:"baja"}
 };
 
 // ---------- language ----------
@@ -367,53 +373,9 @@ function setLang(l){
   document.querySelector('.or-lang').setAttribute('aria-label', GROUP_LABEL[lang]);
   document.title = SITE_NAME[lang] + ": " + pick(I18N.title).toLowerCase();
   try{localStorage.setItem('or-lang', lang);}catch{}
-  drawChart();
 }
 document.querySelectorAll('.or-lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
 
-// ---------- clearance simulator ----------
-// Model (illustrative only): clearance/wk = k * sessionsPerWeek * sqrt(hours)
-// waste peak between sessions rises as sessions get longer/less frequent
-const ctx=document.getElementById('clearCanvas').getContext('2d');
-const hrs=document.getElementById('hrs');
-function drawChart(){
-  const W=880,H=220,L=54,B=H-34,T=16,R=W-16;
-  const h=parseFloat(hrs.value);
-  document.getElementById('hrs-val').textContent=h;
-  const spw=3; // 3 sessions/week baseline (in-center model)
-  const cleared=spw*Math.sqrt(h)/Math.sqrt(4); // relative to 4h baseline
-  const pct=Math.round(cleared*100);
-  document.getElementById('out-clear').textContent=pct+'%';
-  const note= h<2.5 ? I18N['sim-cleared-low'][curLang()] : (h<5? I18N['sim-cleared'][curLang()] : I18N['sim-cleared-good'][curLang()]);
-  document.getElementById('out-note').textContent = h<2.5? I18N['sim-note-hi'][curLang()] : (h<5? I18N['sim-cleared'][curLang()] : I18N['sim-note-low'][curLang()]);
-  // draw
-  ctx.clearRect(0,0,W,H);
-  const es=document.documentElement.lang==='es';
-  ctx.strokeStyle='#3b565e'; ctx.fillStyle='#aebbc0'; ctx.font="12px \"Open Sans\", sans-serif";
-  // axes
-  ctx.beginPath();ctx.moveTo(L,T);ctx.lineTo(L,B);ctx.lineTo(R,B);ctx.stroke();
-  // toxin sawtooth for chosen hours: rises between sessions, drops during session
-  const cycle=W? (R-L)/spw : 0;
-  for(let s=0;s<spw;s++){
-    const x0=L+s*cycle;
-    const riseW=cycle*(1-0.18); // rise portion
-    ctx.beginPath();
-    ctx.moveTo(x0,B);
-    ctx.lineTo(x0+riseW,B-(B-T)*0.55*(4/Math.max(h,1)));  // peak higher when sessions short
-    ctx.lineTo(x0+cycle,B-(B-T)*0.10); // dialysis clears most
-    ctx.strokeStyle='#e0b64a'; ctx.lineWidth=2; ctx.stroke();
-  }
-  // baseline reference at 4h
-  ctx.strokeStyle='#5c7a84'; ctx.setLineDash([4,4]); ctx.beginPath();
-  ctx.moveTo(L,B-(B-T)*0.45); ctx.lineTo(R,B-(B-T)*0.45); ctx.stroke(); ctx.setLineDash([]);
-  ctx.fillStyle='#aebbc0';
-  ctx.fillText(es?'toxins in blood':'toxins in blood',L+6,T+10);
-  ctx.fillText(es?'time →':'time →',R-52,B-8);
-  ctx.fillText('0',L-10,B+4);
-  ctx.fillText(es?'3 sessions shown':'3 sessions shown',L+6,B+4);
-}
-function curLang(){return I18N['sim-cleared'][lang]?lang:'es';}
-hrs.addEventListener('input',drawChart);
 let saved=null; try{saved=localStorage.getItem('or-lang')||localStorage.getItem('rrt-lang');}catch{}
 setLang(saved||'es');
 </script>

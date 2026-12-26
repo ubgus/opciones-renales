@@ -1,0 +1,1 @@
+[["wait", 800], ["eval", "document.querySelector(\".v3-fallback-note\").textContent"], ["shot", "shots/fallback.png", ".v3-figure", 0.6]]

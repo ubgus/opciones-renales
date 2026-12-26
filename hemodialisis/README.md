@@ -12,12 +12,17 @@ Offline single page (`index.html`, light theme, EN/ES switch, no network).
   and below, porous membrane walls. Buttons: Diffusion / Convection / Both.
   Small solutes cross by diffusion (more on the dirty, left side); water dashes and
   large molecules cross by convection; cells and proteins stay. HDF on ⇒ ~3× convection.
+- **Guided tour** ("Sigue la sangre"): access, pump, filter, air detector, return.
+  The drawing zooms to each stop (`stops` in `src/machine.mjs`) and a teal box marks it.
+- **Pause button.** The animation also stops while both figures are off screen.
+- **Reduced motion:** still arrows on the lines instead of moving dots; no pause button.
 - Text cards under each figure; no words or numbers in the drawings.
 
 ## Build / check
 
 ```sh
 node build.mjs                                   # writes index.html
+node --test                                      # 4 tests
 tools/sandbox.sh /box/scripts/capture.mjs index.html --out shots/x.png --height 1400
 tools/sandbox.sh /box/scripts/drive.mjs index.html --actions shots/a.json --height 1400
 ```
@@ -41,19 +46,18 @@ EN/ES switch, HDF toggle, Fig 2 modes, desktop render.
 
 Deliberately skipped for budget (do these next, in order):
 
-1. **Geometry audit not wired.** Paint order is hand-keyed (`put(point, svg, bias)`;
-   tubes get +30 so they sit over the panel, port couplings +40 so hoses plug in).
-   Wire `vendor/audit.mjs` (`A.recorder`, `A.settle`, `A.auditOrExit`) like
-   `../../older-versions/hemodialysis-explainer/src/scene.mjs` if you want `--audit`.
-2. **Line-end check** (`/box/scripts/lines.mjs index.html`) not run yet.
-3. **Phone (390 px)** and reduced-motion captures not reviewed yet.
+1. Geometry audit: wired 26 December 2026 (`node shots/audit.mjs`). The paint order
+   is now solved from the recorded solids. What it still reports is deliberate
+   joinery (hoses in couplings, arms and ports on their shells), two tight bends
+   between filter and chamber, and close outlines there. Read it, do not expect zero.
+2. Line-end check (`/box/scripts/lines.mjs index.html`): 0 loose ends.
+3. Phone (390 px) and reduced motion: reviewed 26 December 2026.
 4. **Detail pass at 4×**: panel is a bit plain below the chamber; the faint grey
    ring behind the used-fluid coupling should be checked; add pressure-free
    minor details only (screws, label plate) — no extra clinical parts (user asked
    for venous chamber + air detector only, no heparin pump, no pressure gauges,
    no concentrate jugs).
-5. Reduced motion: Fig 2 pre-runs 8 s of simulation for one still frame; Fig 1
-   dots stay at their start positions — consider static chevrons instead.
+5. Reduced motion: done, Fig 1 shows still arrows; Fig 2 pre-runs 8 s for one still frame.
 6. `designer-reviewer` review has not been run (required by AGENTS.md at the end).
 7. Clinical wording should be reviewed by the user (nephrology context).
 

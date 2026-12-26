@@ -27,7 +27,7 @@ const controls = `<div class="kd-controls">
     <div class="kd-ticks" aria-hidden="true">${STAGES.map((s) => `<button type="button" tabindex="-1" data-mark="${s.id}" style="left:${(MARKS[s.id] * 100).toFixed(1)}%">${t(s.id)}</button>`).join("")}</div>
   </div>
   <div class="kd-buttons">
-    <button type="button" class="kd-action" data-play><span data-play-label>${TEXT[L0].pause}</span></button>
+    <button type="button" class="kd-action" data-play><span data-play-label>${TEXT[L0].play}</span></button>
     <label class="kd-check"><input type="checkbox" checked data-cysts> ${t("cysts")}</label>
   </div>
 </div>`;
@@ -99,17 +99,17 @@ button{font:inherit}
 .kd-scar{fill:var(--anatomy-shade-1);stroke:var(--anatomy-shade-0);stroke-width:.3;stroke-linejoin:round;opacity:0}
 body.no-cysts .cyst{display:none}
 .kd-controls{display:flex;align-items:flex-start;gap:var(--or-s4);flex-wrap:wrap;margin:var(--or-s4) var(--or-s1) 0}
-.kd-slider{position:relative;flex:1 1 320px;padding-bottom:28px}
+.kd-slider{position:relative;flex:1 1 320px;padding-bottom:44px}
 .kd-slider input{width:100%;margin:6px 0 0;accent-color:var(--or-teal);height:24px}
-.kd-ticks{position:absolute;left:11px;right:11px;bottom:0;height:24px}
-.kd-ticks button{position:absolute;transform:translateX(-50%);border:0;background:none;padding:2px 4px;font-size:var(--or-fs-xs);font-weight:600;color:var(--or-muted);cursor:pointer;white-space:nowrap}
-.kd-ticks button:first-child{transform:none;left:-11px!important}
-.kd-ticks button:last-child{transform:translateX(-100%);left:calc(100% + 11px)!important}
+.kd-ticks{position:absolute;left:11px;right:11px;bottom:0;height:44px}
+.kd-ticks button{position:absolute;transform:translateX(-50%);border:0;background:none;min-height:44px;padding:0 8px;font-size:var(--or-fs-xs);font-weight:600;color:var(--or-muted);cursor:pointer;white-space:nowrap}
+.kd-ticks button:first-child{transform:none;left:-15px!important}
+.kd-ticks button:last-child{transform:translateX(-100%);left:calc(100% + 15px)!important}
 .kd-ticks button[aria-current="true"]{color:var(--or-ink);text-decoration:underline;text-decoration-color:var(--or-teal);text-decoration-thickness:2px;text-underline-offset:4px}
 .kd-buttons{display:flex;gap:var(--or-s4);align-items:center;flex-wrap:wrap}
-.kd-action{border:1.5px solid var(--or-teal);background:var(--or-surface);color:var(--or-teal-deep);border-radius:var(--or-radius-sm);padding:8px 18px;font-size:var(--or-fs-sm);font-weight:700;cursor:pointer;min-width:7.5em}
+.kd-action{border:1.5px solid var(--or-teal);background:var(--or-surface);color:var(--or-teal-deep);border-radius:var(--or-radius-sm);min-height:44px;padding:8px 18px;font-size:var(--or-fs-sm);font-weight:700;cursor:pointer;min-width:7.5em}
 .kd-action:hover{background:var(--or-teal-soft)}
-.kd-check{display:inline-flex;gap:var(--or-s2);align-items:center;font-size:var(--or-fs-sm);color:var(--or-text);cursor:pointer}
+.kd-check{min-height:44px;display:inline-flex;gap:var(--or-s2);align-items:center;font-size:var(--or-fs-sm);color:var(--or-text);cursor:pointer}
 .kd-check input{width:18px;height:18px;accent-color:var(--or-teal)}
 .kd-copy-stack{display:grid;margin:var(--or-s4) var(--or-s1) var(--or-s2);max-width:var(--or-measure)}
 .kd-copy{grid-area:1/1;margin:0;color:var(--or-ink);font-size:var(--or-fs-md);visibility:hidden}
@@ -173,7 +173,6 @@ const scars = [...document.querySelectorAll(".kd-scar")];
 const cysts = [...document.querySelectorAll(".kd-cyst")].map((g) => ({ r: Number(g.dataset.r), c: g.children }));
 let lang = readLang(["kd-lang"]);
 let state = MODEL.createState();
-if (reduced.matches) state = { ...state, playing: false };
 let drawn = -1, drawnCysts = null, raf = 0, last = 0;
 let visible = !document.hidden, onScreen = !("IntersectionObserver" in window);
 const regions = createVisibilityTracker();

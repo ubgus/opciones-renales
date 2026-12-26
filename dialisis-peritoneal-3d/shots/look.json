@@ -1,0 +1,14 @@
+[
+  ["wait", 2500],
+  ["shot", "shots/start.png", ".v3-stage", 1],
+  ["click", "[data-view=\"front\"]"],
+  ["wait", 800],
+  ["shot", "shots/front.png", ".v3-stage", 1],
+  ["click", "[data-view=\"side\"]"],
+  ["wait", 800],
+  ["shot", "shots/side.png", ".v3-stage", 1],
+  ["click", "[data-stage-btn=\"dwell\"]"],
+  ["click", "[data-view=\"top\"]"],
+  ["wait", 800],
+  ["shot", "shots/top.png", ".v3-stage", 1]
+]

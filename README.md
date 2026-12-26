@@ -1,14 +1,12 @@
 # Opciones renales / Renal options
 
-Guía bilingüe (ES/EN) para pacientes sobre terapias de reemplazo renal:
+Guía en castellano, valenciano e inglés para pacientes sobre terapias de reemplazo renal:
 hemodiálisis, diálisis peritoneal, trasplante y cuidado conservador.
-Incluye diagramas SVG animados, ilustraciones interactivas y un simulador
-educativo de dosis de diálisis.
+Incluye ilustraciones interactivas en 2D y 3D.
 
-Bilingual (EN/ES) patient guide to renal replacement therapies:
+Patient guide in Spanish, Valencian and English to renal replacement therapies:
 hemodialysis, peritoneal dialysis, transplant and conservative care.
-Includes animated SVG diagrams, interactive illustrations and an
-educational dialysis-dose simulator.
+Includes interactive 2D and 3D illustrations.
 
 **Educational content only — not medical advice / Contenido educativo — no es consejo médico.**
 

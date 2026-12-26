@@ -2,7 +2,6 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { TEXT } from "./src/text.mjs";
-import { overviewSpecimen } from "./src/overview.mjs";
 import { closeupSpecimen } from "./src/closeup.mjs";
 import { STEPS } from "./src/model.mjs";
 import { MATERIAL_CSS } from "./src/materials.mjs";
@@ -17,32 +16,11 @@ const t = (key) => `<span data-t="${key}">${TEXT[L0][key]}</span>`;
 const t0 = Date.now();
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
-const overview = overviewSpecimen().svg;
 const closeup = closeupSpecimen().svg;
-
-const fig1 = `<figure class="kt-figure kt-fig1">
-  <div class="kt-plate">
-    <div class="kt-corners">
-      <span class="kt-corner" data-corner="fig" aria-hidden="true">${t("fig1")}</span>
-      <span class="kt-corner" data-corner="title">${t("fig1Title")}</span>
-      <span class="kt-corner" data-corner="hint" aria-hidden="true">${t("fig1Hint")}</span>
-    </div>
-    <div class="kt-stage">${overview}</div>
-  </div>
-  <figcaption class="kt-caption">${t("capOverview")}</figcaption>
-  <div class="kt-legend">
-    <span class="kt-key"><i class="sw sw-artery"></i>${t("keyArtery")}</span>
-    <span class="kt-key"><i class="sw sw-vein"></i>${t("keyVein")}</span>
-    <span class="kt-key"><i class="sw sw-urine"></i>${t("keyUrine")}</span>
-    <span class="kt-key"><i class="sw sw-own"></i>${t("keyOwn")}</span>
-    <span class="kt-key"><i class="sw sw-new"></i>${t("keyNew")}</span>
-  </div>
-</figure>`;
 
 const fig2 = `<figure class="kt-figure kt-fig2">
   <div class="kt-plate">
     <div class="kt-corners">
-      <span class="kt-corner" data-corner="fig" aria-hidden="true">${t("fig2")}</span>
       <span class="kt-corner" data-corner="title">${t("fig2Title")}</span>
       <span class="kt-corner" data-corner="hint" aria-hidden="true">${t("fig2Hint")}</span>
       <span class="kt-corner kt-live" data-corner="readout" data-readout role="status" aria-live="polite"></span>
@@ -70,13 +48,6 @@ const fig2 = `<figure class="kt-figure kt-fig2">
   </div>
 </figure>`;
 
-const cards = `<section class="kt-cards">
-  <article><h3>${t("c1t")}</h3><p>${t("c1")}</p></article>
-  <article><h3>${t("c2t")}</h3><p>${t("c2")}</p></article>
-  <article><h3>${t("c3t")}</h3><p>${t("c3")}</p></article>
-  <article class="kt-warn"><h3>${t("c4t")}</h3><p>${t("c4")}</p></article>
-</section>`;
-
 const sceneRules = STEPS.map((s) => `body[data-step="${s}"] .cu-scene[data-step="${s}"]`).join(",");
 
 const CSS = `
@@ -86,68 +57,60 @@ const CSS = `
 .kt-top{margin-bottom:var(--or-s6)}
 button{font:inherit}
 button:focus-visible,.kt-stage:focus-visible{outline:3px solid var(--or-teal-deep);outline-offset:3px}
-.kt-figs{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:20px;align-items:start}
-.kt-figure{margin:0}
+/* the kit projects mirrored: flip, so the person's right is on the viewer's left */
+.kt-closeup-svg{transform:scaleX(-1)}
+.kt-figure{margin:0 auto;max-width:820px}
+.kt-more a{display:inline-flex;align-items:center;min-height:44px;margin-top:var(--or-s4);color:var(--or-red);font-weight:700}
 .kt-plate{position:relative;background:var(--or-surface);border:1px solid var(--or-line);border-radius:var(--or-radius);padding:14px 14px 4px;box-shadow:var(--or-shadow)}
-.kt-corners{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;padding:2px 7px 8px;font-size:12px;color:var(--or-muted)}
-.kt-corner[data-corner="fig"]{font:700 11px/1 var(--mono);color:var(--or-muted)}
+.kt-corners{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;padding:2px 7px 8px;font-size:var(--or-fs-xs);color:var(--or-muted)}
+.kt-corner[data-corner="fig"]{font:700 var(--or-fs-xs)/1 var(--mono);color:var(--or-muted)}
 .kt-corner[data-corner="title"]{font-weight:650;color:var(--or-ink)}
-.kt-corner[data-corner="hint"]{margin-left:auto;font-size:11.5px;color:var(--or-muted)}
-.kt-corner[data-corner="readout"]{font:600 11px/1 var(--mono);color:var(--accent);background:var(--or-teal-soft);border:1px solid var(--or-teal-soft);border-radius:var(--or-radius-sm);padding:5px 8px}
+.kt-corner[data-corner="hint"]{margin-left:auto;font-size:var(--or-fs-xs);color:var(--or-muted)}
+.kt-corner[data-corner="readout"]{font:600 var(--or-fs-xs)/1 var(--mono);color:var(--accent);background:var(--or-teal-soft);border:1px solid var(--or-teal-soft);border-radius:var(--or-radius-sm);padding:5px 8px}
 .kt-stage{border-radius:14px;touch-action:pan-y pinch-zoom}
 .kt-svg{display:block;width:100%;height:auto}
 .cu-scene{opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s linear .5s}
 ${sceneRules}{opacity:1;visibility:visible;transition:opacity .5s ease,visibility 0s}
-.kt-caption{margin:12px 4px 4px;font-size:13px;color:var(--or-text);line-height:1.55}
+.kt-caption{margin:12px 4px 4px;font-size:var(--or-fs-xs);color:var(--or-text);line-height:1.55}
 .kt-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 2px 0}
 .kt-seg{display:inline-flex;border:1px solid var(--or-line);border-radius:var(--or-radius-sm);overflow:hidden;background:var(--or-surface)}
-.kt-seg button{font:650 11.5px/1 var(--mono);letter-spacing:0;padding:10px 9px;border:0;border-right:1px solid var(--or-line);background:transparent;color:var(--or-text);cursor:pointer;white-space:nowrap}
+.kt-seg button{font:650 var(--or-fs-xs)/1 var(--mono);letter-spacing:0;padding:10px 9px;border:0;border-right:1px solid var(--or-line);background:transparent;color:var(--or-text);cursor:pointer;white-space:nowrap}
+.kt-seg button,.kt-action{min-height:44px}
 .kt-seg button b{font-weight:800;color:var(--or-muted);margin-right:2px}
 .kt-seg button:last-child{border-right:0}
 .kt-seg button[aria-pressed="true"]{background:var(--strong);color:var(--or-surface)}
 .kt-seg button[aria-pressed="true"] b{color:var(--or-teal-soft)}
-.kt-action{border:1px solid var(--or-line);background:var(--or-surface);color:var(--or-ink);border-radius:var(--or-radius-sm);padding:9px 14px;font-size:12.5px;font-weight:650;cursor:pointer}
+.kt-action{border:1px solid var(--or-line);background:var(--or-surface);color:var(--or-ink);border-radius:var(--or-radius-sm);padding:9px 14px;font-size:var(--or-fs-xs);font-weight:650;cursor:pointer}
 .kt-action:disabled{opacity:.45;cursor:default}
 .kt-primary{background:var(--or-teal);border-color:var(--or-teal);color:#fff}
 .kt-action:not(:disabled):hover,.kt-seg button:hover{filter:brightness(.96)}
 .kt-quiet{color:var(--or-muted)}
-.kt-step-copy{margin:13px 2px 6px;max-width:720px;color:var(--or-ink);font-size:14.5px;min-height:4.9em}
-.kt-help{margin:0 2px 10px;color:var(--or-muted);font-size:12px}
-kbd{font:600 10.5px/1 var(--mono);background:var(--or-page);border:1px solid var(--or-line);border-bottom-width:2px;border-radius:4px;padding:2px 5px;color:var(--or-text)}
-.kt-legend{display:flex;flex-wrap:wrap;gap:7px 16px;padding:11px 2px 4px;border-top:1px solid var(--or-line);font-size:12.5px;color:var(--or-text)}
+.kt-step-copy{margin:13px 2px 6px;max-width:720px;color:var(--or-ink);font-size:var(--or-fs-sm);min-height:4.9em}
+.kt-help{margin:0 2px 10px;color:var(--or-muted);font-size:var(--or-fs-xs)}
+kbd{font:600 var(--or-fs-xs)/1 var(--mono);background:var(--or-page);border:1px solid var(--or-line);border-bottom-width:2px;border-radius:4px;padding:2px 5px;color:var(--or-text)}
+.kt-legend{display:flex;flex-wrap:wrap;gap:7px 16px;padding:11px 2px 4px;border-top:1px solid var(--or-line);font-size:var(--or-fs-xs);color:var(--or-text)}
 .kt-key{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
 .sw{width:17px;height:7px;border-radius:4px;display:inline-block;flex:none}
 .sw-artery{background:var(--artery)}.sw-vein{background:var(--vein)}.sw-urine{background:var(--urine)}.sw-own{background:var(--own);height:10px;width:14px;border-radius:50%}.sw-new{background:var(--new);height:10px;width:14px;border-radius:50%}.sw-stent{background:var(--stent);height:4px}.sw-clamp{background:var(--clamp);width:8px;height:11px;border-radius:2px}
-.kt-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0 0}
-.kt-cards article{background:var(--card);border:1px solid var(--or-line);border-radius:var(--or-radius);padding:15px 17px}
-.kt-cards h3{margin:0 0 5px;font-size:14px;color:var(--or-ink)}
-.kt-cards p{margin:0;font-size:13.5px;color:var(--or-text)}
-.kt-cards .kt-warn{background:var(--or-page);border-color:var(--or-line)}
-.kt-note{margin:24px 2px 0;padding-top:14px;border-top:1px solid var(--or-line);color:var(--or-muted);font-size:12px}
+.kt-note{margin:24px 2px 0;padding-top:14px;border-top:1px solid var(--or-line);color:var(--or-muted);font-size:var(--or-fs-xs)}
 .kt-flow-dots,.kt-flow-static{pointer-events:none}
 .kt-flow-static{display:none}
 .reduced .kt-flow-dots{display:none}
 .reduced .kt-flow-static{display:inline}
-@media (max-width:960px){
-  .kt-figs{grid-template-columns:1fr}
-  .kt-fig1{max-width:620px}
-  .kt-cards{grid-template-columns:repeat(2,1fr)}
-}
 @media (max-width:720px){
   .kt-page{width:min(100% - 22px,620px);margin:24px auto 52px}
   .kt-plate{padding:10px 8px 2px;border-radius:var(--or-radius)}
   .kt-corners{gap:8px;padding:1px 3px 7px}
   .kt-corner[data-corner="hint"]{display:none}
-  .kt-corner[data-corner="readout"]{margin-left:auto;font-size:10px}
+  .kt-corner[data-corner="readout"]{margin-left:auto;font-size:var(--or-fs-xs)}
   .kt-controls{gap:7px}
   .kt-seg{order:-1;width:100%;display:flex}
-  .kt-seg button{flex:1;padding:10px 2px;font-size:11px}
+  .kt-seg button{flex:1;padding:10px 2px;font-size:var(--or-fs-xs)}
   .kt-seg button span{display:none}
   .kt-action{flex:1;text-align:center}
   .kt-quiet{margin-left:0}
-  .kt-step-copy{font-size:14px;min-height:0}
-  .kt-cards{grid-template-columns:1fr;gap:10px}
-}
+  .kt-step-copy{font-size:var(--or-fs-sm);min-height:0}
+  }
 @media (prefers-reduced-motion:reduce){
   .cu-scene,${sceneRules}{transition:none}
 }
@@ -285,8 +248,6 @@ function sync() {
   const label = T[lang]["label" + cap(state.step)];
   const svg = document.querySelector(".kt-closeup-svg");
   if (svg.getAttribute("aria-label") !== label) svg.setAttribute("aria-label", label);
-  const ov = document.querySelector(".kt-overview-svg");
-  if (ov.getAttribute("aria-label") !== T[lang].labelOverview) ov.setAttribute("aria-label", T[lang].labelOverview);
   stageEl.setAttribute("aria-label", T[lang].fig2Title + ". " + T[lang].help);
   renderFlows();
 }
@@ -344,7 +305,6 @@ if ("IntersectionObserver" in window) {
     if (onScreen) startLoop();
     else stopLoop();
   });
-  observer.observe(document.querySelector(".kt-fig1"));
   observer.observe(document.querySelector(".kt-fig2"));
 }
 
@@ -373,11 +333,8 @@ ${siteHeader({ lang: L0 })}
     <h1 class="or-title" data-t="pageTitle">${TEXT[L0].pageTitle}</h1>
     <p class="or-lead" data-t="lead">${TEXT[L0].lead}</p>
   </header>
-  <div class="kt-figs">
-    ${fig1}
-    ${fig2}
-  </div>
-  ${cards}
+  ${fig2}
+  <p class="kt-more"><a href="../trasplante-3d/index.html">${t("backTo3d")}</a></p>
   <p class="kt-note or-note" data-t="note">${TEXT[L0].note}</p>
 </main>
 <script type="module">${LIVE}</script>

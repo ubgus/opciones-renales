@@ -43,7 +43,7 @@ copy and screen-reader descriptions that follow the slider.
 **Controls**
 - One slider (0–1) with the stage marks Healthy, Early, Advanced and End stage.
   It runs an idle back-and-forth tour until someone moves it.
-- Play/Pause button.
+- Play/Pause button. The page starts still, at the healthy kidney.
 - "Show cysts" checkbox. Cysts only appear in the last stages.
 - Reduced motion: no tour.
 - The camera elevation is 20°.

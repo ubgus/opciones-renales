@@ -1,0 +1,14 @@
+# GitHub Pages: serve only the pages, their images and the theme.
+exclude:
+  - README.md
+  - "*/README.md"
+  - test
+  - "*/test"
+  - shots
+  - "*/shots"
+  - "*/tools"
+  - "*/src"
+  - "*/kit"
+  - "*/vendor"
+  - "*/*.mjs"
+  - three

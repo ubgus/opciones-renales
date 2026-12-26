@@ -1,0 +1,1 @@
+[["wait", 800], ["eval", "document.querySelectorAll('details')[3].open=true;'open'"], ["shot", "shots/fallback.png", "body", 1]]

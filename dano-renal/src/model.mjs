@@ -78,10 +78,10 @@ export function tonesAt(pale) {
 }
 
 export function createState() {
-  return { t: 0, playing: true, dir: 1, cysts: true, touched: false };
+  return { t: 0, playing: false, dir: 1, cysts: true, touched: false };
 }
 
-// Idle tour: ping-pong through the stages, holding briefly at both ends.
+// Play: ping-pong through the stages, holding briefly at both ends.
 export function advance(state, dt, speed = 0.07) {
   if (!state.playing || !(dt > 0)) return state;
   let { t, dir } = state;

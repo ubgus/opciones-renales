@@ -1,0 +1,1 @@
+[["wait",800],["shot","shots/fallback.png","body",0.7],["eval","document.querySelector(\"[data-lang=en]\").click();document.querySelector(\".fr-flat li\").textContent"]]

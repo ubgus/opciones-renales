@@ -1,0 +1,4 @@
+node_modules/
+_site/
+# captures: remake them with the action files beside them
+**/shots/*.png

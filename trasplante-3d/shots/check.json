@@ -1,0 +1,7 @@
+[
+  ["wait", 2000],
+  ["click", ".v3-canvas", 0.3, 0.68],
+  ["wait", 400],
+  ["eval", "document.querySelector('[data-readout]').textContent"],
+  ["shot", "shots/refactor.png", ".v3-figure", 0.8]
+]

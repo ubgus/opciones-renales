@@ -17,7 +17,7 @@ test("page is offline and self-contained", () => {
 });
 
 test("figures and controls are present", () => {
-  assert.equal(count(/<svg\b[^>]*class="[^"]*kt-svg/g), 2, "overview and close-up");
+  assert.equal(count(/<svg\b[^>]*class="[^"]*kt-svg/g), 1, "the close-up; the overview lives in ../trasplante-3d");
   assert.equal(count(/class="cu-scene" data-step=/g), 5);
   assert.equal(count(/data-step-btn="/g), 5);
   assert.equal(count(/data-back\b/g), 1);

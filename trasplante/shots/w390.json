@@ -1,0 +1,1 @@
+[["wait",800],["eval","document.documentElement.scrollWidth+\"/\"+innerWidth"]]

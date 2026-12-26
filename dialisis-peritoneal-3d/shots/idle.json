@@ -1,0 +1,16 @@
+[
+  ["wait", 1000],
+  ["eval", "window.__n=()=>window.__pd3d.v.renderer.info.render.frame; window.__pd3d.go(window.__pd3d.MODEL.setStage(window.__pd3d.state,'dwell')); 'dwell'"],
+  ["wait", 800],
+  ["eval", "window.__a=window.__n(); 'mark'"],
+  ["wait", 2000],
+  ["eval", "'dwell: frames in 2 s = '+(window.__n()-window.__a)"],
+  ["eval", "window.__pd3d.go(window.__pd3d.MODEL.setStage(window.__pd3d.state,'fill')); window.__a=window.__n(); 'fill'"],
+  ["wait", 2000],
+  ["eval", "'fill: frames in 2 s = '+(window.__n()-window.__a)+', progress '+window.__pd3d.MODEL.stageView(window.__pd3d.state).progress.toFixed(2)"],
+  ["until", "window.__pd3d.MODEL.stageView(window.__pd3d.state).progress >= 1", 60000],
+  ["wait", 500],
+  ["eval", "window.__a=window.__n(); 'fill done'"],
+  ["wait", 2000],
+  ["eval", "'after fill: frames in 2 s = '+(window.__n()-window.__a)+', dots visible '+window.__pd3d.v.model.children.some(c=>c.isGroup&&c.children.length>3&&c.visible)"]
+]

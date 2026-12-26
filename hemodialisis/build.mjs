@@ -16,7 +16,18 @@ const key = (cls, k) => `<span class="hd-key"><i class="sw ${cls}"></i>${t(k)}</
 
 const fig1 = `<div class="hd-col"><figure class="iso-figure"><div class="iso-plate">
   <div class="iso-plate-corners"><span class="iso-plate-corner" data-corner="fig" aria-hidden="true">${t("fig1")}</span><span class="iso-plate-corner" data-corner="title">${t("fig1Title")}</span><span class="iso-plate-corner" data-corner="hint" aria-hidden="true">${t("fig1Hint")}</span><span class="iso-plate-corner" data-corner="readout" data-readout aria-hidden="true">${t("modeHD")}</span></div>
-  <div class="iso-stage hd-stage"><svg class="iso-svg hd-svg" viewBox="0 0 ${WIDTH} ${HEIGHT}" role="img" data-label="label1" aria-label="${TEXT[L0].label1}">${machine.svg}<g class="hd-dots" aria-hidden="true"></g></svg></div>
+  <div class="iso-stage hd-stage"><svg class="iso-svg hd-svg" viewBox="0 0 ${WIDTH} ${HEIGHT}" role="img" data-label="label1" aria-label="${TEXT[L0].label1}">${machine.svg}<g class="hd-dots" aria-hidden="true"></g><g class="hd-static" aria-hidden="true"></g><rect class="hd-ring" data-ring rx="8" visibility="hidden"/></svg></div>
+  <div class="hd-tour" data-tour role="group" aria-label="${TEXT[L0].tourLabel}" hidden>
+    <p class="hd-tour-text" data-tour-text role="status" aria-live="polite"></p>
+    <button type="button" class="hd-action" data-tour-back>${t("tourBack")}</button>
+    <span class="hd-tour-count" data-tour-count></span>
+    <button type="button" class="hd-action hd-primary" data-tour-next>${TEXT[L0].tourNext}</button>
+    <button type="button" class="hd-action hd-tour-close" data-tour-close>${t("tourClose")}</button>
+  </div>
+  </div>
+  <div class="hd-controls">
+    <button type="button" class="hd-action hd-primary" data-tour-open>${t("tourStart")}</button>
+    <button type="button" class="hd-action hd-pause" data-pause aria-pressed="false">${TEXT[L0].pause}</button>
   </div>
   <figcaption class="iso-legend"><span class="hd-keys">${key("blood", "keyBlood")}${key("fresh", "keyFresh")}${key("used", "keyUsed")}${key("sub", "keySub")}</span></figcaption>
 </figure>
@@ -51,7 +62,7 @@ button{font:inherit}
 .iso-plate-corner[data-corner="readout"]{margin-left:auto;font-size:var(--or-fs-xs);font-weight:600;color:var(--or-teal-deep);background:var(--or-teal-soft);border-radius:var(--or-radius-sm);padding:6px 10px}
 .iso-legend{margin:var(--or-s3) var(--or-s1) 0;color:var(--or-text);font-size:var(--or-fs-xs)}
 .iso-caption{font-size:var(--or-fs-sm);max-width:var(--or-measure)}
-.hd-seg button{font-size:var(--or-fs-xs);font-weight:600;padding:9px 14px;border:0;background:var(--or-surface);color:var(--or-text);cursor:pointer}
+.hd-seg button{min-height:44px;font-size:var(--or-fs-xs);font-weight:600;padding:9px 14px;border:0;background:var(--or-surface);color:var(--or-text);cursor:pointer}
 .hd-seg button+button{border-left:1px solid var(--or-line)}
 .hd-seg button:hover{background:var(--or-page);color:var(--or-ink)}
 .hd-seg button[aria-pressed="true"]{background:var(--or-ink);color:var(--or-surface)}
@@ -73,7 +84,20 @@ input:focus-visible+.track{outline:3px solid var(--or-teal-deep);outline-offset:
 .hd-card[data-hdf-card]{border:1.5px solid var(--sub);display:none}
 body[data-hdf] .hd-card[data-hdf-card]{display:block}
 .note{margin:var(--or-s6) var(--or-s1) 0;padding-top:var(--or-s4);border-top:1px solid var(--or-line);max-width:var(--or-measure)}
-.hd-svg{max-width:660px}
+.hd-svg{max-width:660px;overflow:hidden}
+.hd-ring{fill:none;stroke:var(--or-teal);stroke-width:3;vector-effect:non-scaling-stroke}
+.hd-static{display:none}.hd-static path{fill:none;stroke:#fff;stroke-width:4.4;stroke-linecap:round;stroke-linejoin:round}
+.hd-static path+path{stroke-width:2}.hd-static .b{stroke:var(--blood-deep)}.hd-static .f{stroke:#2a5aa8}.hd-static .u{stroke:#8d6a1f}.hd-static .s{stroke:#0d7a7a}
+@media (prefers-reduced-motion:reduce){.hd-static{display:inline}.hd-dots,.hd-pause{display:none}}
+.hd-controls{display:flex;flex-wrap:wrap;gap:var(--or-s2);margin:var(--or-s4) var(--or-s1) 0}
+.hd-action{min-height:44px;padding:8px 18px;border:1px solid var(--or-line);border-radius:var(--or-radius-sm);background:var(--or-surface);color:var(--or-ink);font-size:var(--or-fs-sm);font-weight:600;cursor:pointer}
+.hd-action:hover{filter:brightness(.96)}.hd-action:disabled{opacity:.45;cursor:default}
+.hd-primary{background:var(--or-teal);border-color:var(--or-teal);color:#fff}
+.hd-tour{display:flex;flex-wrap:wrap;align-items:center;gap:var(--or-s2) var(--or-s3);padding:0 var(--or-s2)}
+.hd-tour[hidden],[data-tour-open][hidden]{display:none}
+.hd-tour-text{flex:1 0 100%;margin:0;min-height:6.2em;color:var(--or-ink);font-size:var(--or-fs-md)}
+.hd-tour-count{font-size:var(--or-fs-xs);color:var(--or-muted)}
+.hd-tour-close{margin-left:auto}
 /* tubes */
 .ln-blood .tb-body{fill:var(--blood-soft)}.ln-blood .tb-shine{fill:#f8dcde}.ln-blood .tb-shade{fill:#df8f95}.ln-blood .tb-edge{stroke:var(--blood-deep)}
 .ln-fresh .tb-body{fill:var(--fresh-soft)}.ln-fresh .tb-shine{fill:#e2ebf9}.ln-fresh .tb-shade{fill:#94b3e6}.ln-fresh .tb-edge{stroke:#2a5aa8}
@@ -120,7 +144,7 @@ body:not([data-hdf]) .hdf-port{opacity:.55}
 
 const LIVE = `${LANG_JS}
 const TEXT = ${JSON.stringify(TEXT)};
-const M = ${JSON.stringify({ routes: machine.routes, flows: machine.flows, rotor: machine.rotor })};
+const M = ${JSON.stringify({ routes: machine.routes, flows: machine.flows, rotor: machine.rotor, stops: machine.stops, box: [0, 0, WIDTH, HEIGHT] })};
 const LANES = ${JSON.stringify(LANES)};
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 const body = document.body;
@@ -133,11 +157,14 @@ function setLang(l) {
   for (const el of document.querySelectorAll("[data-label]")) el.setAttribute("aria-label", TEXT[lang][el.dataset.label]);
   paintSite(lang, TEXT[lang].lang);
   readout();
+  paintTour();
 }
 let hdf = false, mode = "both";
 const readout = () => {
   document.querySelector("[data-readout]").textContent = TEXT[lang][hdf ? "modeHDF" : "modeHD"];
   document.querySelector("[data-readout2]").textContent = TEXT[lang][mode];
+  pauseBtn.textContent = TEXT[lang][playing ? "pause" : "resume"];
+  pauseBtn.setAttribute("aria-pressed", String(!playing));
 };
 document.querySelectorAll(".or-lang button").forEach((b) => b.addEventListener("click", () => { setLang(b.dataset.lang); saveLang(lang); }));
 const box = document.getElementById("hdf");
@@ -178,13 +205,76 @@ for (const t of tracks) {
   t.el.setAttribute("class", t.lin ? t.cls : CLS[t.name]);
   layer.appendChild(t.el);
 }
+// still arrows on the lines, shown instead of the dots with reduced motion
+const chevs = document.querySelector(".hd-static");
+for (const [name, r] of Object.entries(M.routes)) {
+  if (name === "drip") continue;
+  const t = tracks.find((o) => o.name === name);
+  for (const f of name === "venous" ? [0.8] : t.len < 60 ? [0.5] : [0.12, 0.35, 0.62, 0.9]) {
+    const [x, y] = pointAt(t, t.len * f), [x2, y2] = pointAt(t, t.len * f + 2);
+    const g = document.createElementNS(NS, "g");
+    if (name === "sub") g.setAttribute("class", "hdf-only");
+    g.setAttribute("transform", "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ") rotate(" + (Math.atan2(y2 - y, x2 - x) * 180 / Math.PI).toFixed(1) + ")");
+    for (const c of ["", CLS[name]]) {
+      const p = document.createElementNS(NS, "path");
+      p.setAttribute("d", "M-2.5 -4L2 0L-2.5 4");
+      p.setAttribute("class", c);
+      g.appendChild(p);
+    }
+    chevs.appendChild(g);
+  }
+}
+
+// --- guided tour: zoom to one part at a time, in the order the blood meets them
+const STOPS = Object.keys(M.stops);
+const $ = (s) => document.querySelector(s);
+const ring = $("[data-ring]"), tourBox = $("[data-tour]"), tourOpen = $("[data-tour-open]");
+const tourBack = $("[data-tour-back]"), tourNext = $("[data-tour-next]");
+let stopAt = -1, box1 = M.box, zoomRaf = 0;
+function zoomTo(to) {
+  cancelAnimationFrame(zoomRaf);
+  const from = box1, t0 = performance.now();
+  const stepZoom = () => {
+    const u = still.matches ? 1 : Math.min(1, (performance.now() - t0) / 400), e = 1 - (1 - u) ** 3;
+    box1 = from.map((v, i) => v + (to[i] - v) * e);
+    svg1.setAttribute("viewBox", box1.map((v) => v.toFixed(1)).join(" "));
+    if (u < 1) zoomRaf = requestAnimationFrame(stepZoom);
+  };
+  stepZoom();
+}
+function paintTour() {
+  const T1 = TEXT[lang], on = stopAt >= 0;
+  tourBox.hidden = !on;
+  tourOpen.hidden = on;
+  tourBox.setAttribute("aria-label", T1.tourLabel);
+  if (!on) return;
+  $("[data-tour-text]").textContent = T1["tour_" + STOPS[stopAt]];
+  $("[data-tour-count]").textContent = T1.tourCount.replace("{n}", stopAt + 1).replace("{total}", STOPS.length);
+  tourBack.disabled = stopAt === 0;
+  tourNext.textContent = stopAt === STOPS.length - 1 ? T1.tourEnd : T1.tourNext;
+}
+function tour(i) {
+  stopAt = i < STOPS.length ? i : -1;
+  paintTour();
+  const s = M.stops[STOPS[stopAt]];
+  ring.setAttribute("visibility", s ? "visible" : "hidden");
+  if (!s) { zoomTo(M.box); tourOpen.focus(); return; }
+  ["x", "y", "width", "height"].forEach((k, j) => ring.setAttribute(k, s[j]));
+  // a square window round the part, kept inside the drawing
+  const w = Math.max(240, s[2] + 80, s[3] + 80), clamp = (v) => Math.max(0, Math.min(M.box[2] - w, v));
+  zoomTo([clamp(s[0] + s[2] / 2 - w / 2), clamp(s[1] + s[3] / 2 - w / 2), w, w]);
+}
+tourOpen.addEventListener("click", () => { tour(0); tourNext.focus(); });
+tourBack.addEventListener("click", () => { tour(stopAt - 1); if (!stopAt) tourNext.focus(); });
+tourNext.addEventListener("click", () => tour(stopAt + 1));
+$("[data-tour-close]").addEventListener("click", () => tour(-1));
+
 let angle = 0;
 function step1(dt) {
-  const k = hdf ? 1 : 1;
   for (const t of tracks) {
     let x, y, op = 1;
     if (t.lin) {
-      t.s = (t.s + dt * t.speed * k) % 1;
+      t.s = (t.s + dt * t.speed) % 1;
       const { a, b } = t.lin; x = a[0] + (b[0] - a[0]) * t.s; y = a[1] + (b[1] - a[1]) * t.s;
       op = Math.min(1, t.s * 8, (1 - t.s) * 8);
     } else {
@@ -271,18 +361,25 @@ function step2(dt) {
 }
 
 // --- loop --------------------------------------------------------------------
-let frame = 0, last = 0, visible = true;
+let frame = 0, last = 0, playing = true;
+const pauseBtn = $("[data-pause]");
+pauseBtn.addEventListener("click", () => { playing = !playing; readout(); kick(); });
+const seen = new Set(); // figures on screen
+const moving = () => seen.size && playing && !still.matches;
 function loop(now) {
   const dt = last ? Math.min((now - last) / 1000, 1 / 30) : 1 / 60;
   last = now;
   step1(dt); step2(dt);
-  frame = visible && !still.matches ? requestAnimationFrame(loop) : 0;
+  frame = moving() ? requestAnimationFrame(loop) : 0;
 }
+let drawnFor = null;
 function kick() {
-  if (still.matches) { for (let i = 0; i < 240; i++) step2(1 / 30); step1(0); return; }
-  if (!frame && visible) { last = 0; frame = requestAnimationFrame(loop); }
+  if (still.matches) { if (drawnFor === mode + hdf) return; drawnFor = mode + hdf; for (let i = 0; i < 240; i++) step2(1 / 30); step1(0); return; }
+  if (!frame && moving()) { last = 0; frame = requestAnimationFrame(loop); }
 }
-new IntersectionObserver((e) => { visible = e[e.length - 1].isIntersecting; if (visible) kick(); }, { rootMargin: "120px 0px" }).observe(document.querySelector(".hd-page"));
+const onScreen = new IntersectionObserver((es) => { for (const e of es) seen[e.isIntersecting ? "add" : "delete"](e.target); kick(); });
+document.querySelectorAll(".iso-plate").forEach((el) => onScreen.observe(el));
+still.addEventListener("change", kick);
 seed();
 setLang(readLang(["hd-lang"]));
 step1(0); kick();

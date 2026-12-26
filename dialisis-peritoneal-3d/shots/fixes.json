@@ -1,0 +1,17 @@
+[
+  ["wait", 1500],
+  ["eval", "'cap in drain: '+window.__pd3d.v.model.children.find(m=>m.userData.part==='cap').visible"],
+  ["eval", "window.__pd3d.go(window.__pd3d.MODEL.setStage(window.__pd3d.state,'dwell')); 'dwell'"],
+  ["wait", 300],
+  ["eval", "'cap in dwell: '+window.__pd3d.v.model.children.find(m=>m.userData.part==='cap').visible"],
+  ["key", "p", ".v3-canvas"],
+  ["eval", "'after P, playing: '+window.__pd3d.state.playing"],
+  ["eval", "document.querySelector('.v3-canvas').dispatchEvent(new KeyboardEvent('keydown',{key:'p',ctrlKey:true,bubbles:true})); 'after Ctrl+P, playing: '+window.__pd3d.state.playing"],
+  ["click", "[data-lang=\"en\"]"],
+  ["wait", 300],
+  ["eval", "[document.title, document.querySelector('[data-stage-copy]').textContent, document.querySelector('.pd-stages').getAttribute('aria-label'), document.querySelector('[data-pause-label]').textContent].join(' | ')"],
+  ["click", ".v3-canvas", 0.62, 0.45],
+  ["wait", 300],
+  ["eval", "document.querySelector('[data-readout]').textContent"],
+  ["shot", "shots/fixes.png", ".v3-figure", 0.8]
+]

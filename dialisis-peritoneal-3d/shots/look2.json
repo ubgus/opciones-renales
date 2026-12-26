@@ -1,0 +1,15 @@
+[
+  ["wait", 2500],
+  ["shot", "shots/start.png", ".v3-stage", 1],
+  ["click", "[data-stage-btn=\"dwell\"]"],
+  ["wait", 300],
+  ["click", "[data-view=\"side\"]"],
+  ["wait", 800],
+  ["shot", "shots/side.png", ".v3-stage", 1],
+  ["click", "[data-view=\"front\"]"],
+  ["wait", 800],
+  ["click", ".v3-canvas", 0.75, 0.6],
+  ["wait", 300],
+  ["eval", "document.querySelector('[data-readout]').textContent"],
+  ["shot", "shots/front-dwell.png", ".v3-stage", 1]
+]

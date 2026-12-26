@@ -1,4 +1,8 @@
-# Kidney transplant (recipient): isometric version
+# Kidney transplant (recipient): the operation, step by step
+
+Since 26 December 2026 this is the optional detail page, reached from
+`../trasplante-3d`. It shows only Fig 2. Fig 1 (`src/overview.mjs`) is no longer on
+the page, but its data and SVG still feed `../trasplante-3d`.
 
 Patient-education page showing where a transplanted kidney sits and how it is
 joined to the iliac artery, the iliac vein and the bladder. Built with the
@@ -35,6 +39,12 @@ for every step.
 Vein before artery follows the usual operation order. Decisions agreed with the
 user: right side, own kidneys shown, stent shown, general (any donor) wording,
 no third "after the operation" figure.
+
+## Left and right
+
+The kit's projection is mirrored, so `build.mjs` flips the figure with CSS
+(`scaleX(-1)`): the person's right is on the viewer's left. Geometry in `src/` is
+unflipped; "left" and "right" in the copy describe what the reader sees.
 
 ## Files
 
